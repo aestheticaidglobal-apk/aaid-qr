@@ -739,9 +739,10 @@ $('startCI').addEventListener('click',()=>track('checkin_start'));
 $('next1').addEventListener('click',()=>{show(2);$('checkin').scrollIntoView({block:'start'})});
 $('back2').addEventListener('click',()=>show(1));
 const QT={"ko": ["세안 후 피부는 왜 당길까요?", "지성 피부도 보습이 필요할까요?", "히알루론산은 왜 분자 크기가 중요할까요?", "피부 장벽이 무너진다는 것은 무슨 뜻일까요?", "레이저 관리 후 피부가 건조해지는 이유는?", "피부는 왜 쉽게 붉어질까요?", "마스크팩을 오래 붙일수록 좋을까요?", "세라마이드는 왜 중요할까요?", "판테놀은 어떤 역할을 할까요?", "엑토인은 어떤 성분일까요?", "피부 속건조란 무엇일까요?", "같은 화장품인데 사람마다 반응이 다른 이유는?"], "en": ["Why does skin feel tight after cleansing?", "Does oily skin need moisture too?", "Why does hyaluronic acid molecule size matter?", "What does a weakened skin barrier mean?", "Why does skin feel dry after laser care?", "Why does skin turn red so easily?", "Is leaving a sheet mask on longer better?", "Why does ceramide matter?", "What does panthenol do?", "What kind of ingredient is ectoin?", "What is dehydrated skin?", "Why do people react differently to the same product?"], "zh-Hans": ["为什么洗脸后皮肤会紧绷？", "油性皮肤也需要保湿吗？", "为什么透明质酸的分子大小很重要？", "皮肤屏障受损是什么意思？", "为什么激光护理后皮肤会干燥？", "为什么皮肤容易泛红？", "面膜敷得越久越好吗？", "为什么神经酰胺很重要？", "泛醇有什么作用？", "依克多因是什么成分？", "什么是皮肤内干？", "为什么同一款化妆品每个人的反应不同？"], "zh-Hant": ["為什麼洗臉後皮膚會緊繃？", "油性皮膚也需要保濕嗎？", "為什麼玻尿酸的分子大小很重要？", "皮膚屏障受損是什麼意思？", "為什麼雷射保養後皮膚會乾燥？", "為什麼皮膚容易泛紅？", "面膜敷得越久越好嗎？", "為什麼神經醯胺很重要？", "泛醇有什麼作用？", "依克多因是什麼成分？", "什麼是皮膚內乾？", "為什麼同一款化妝品每個人的反應不同？"]};
-const QMAP={dry:[1,11],oily:[2,11],sens:[4,12],itch:[4,12],heat:[6,5],dull:[11,3],fine:[7,12]};
+/* 1번 질문(오늘 피부 느낌) → 첫 질문, 2번 질문(필요한 것) → 둘째 질문. 겹치면 FALLBACK */
+const QFEEL={dry:1,oily:2,sens:12,itch:4,heat:6,dull:11,fine:7},QNEED={moist:3,calm:9,simple:12,rest:7,unsure:11},QALT={dry:11,oily:11,sens:4,itch:6,heat:5,dull:8,fine:10};
 function renderQLinks(){const f=val('feel')||'fine',T=QT[cur]||QT.ko;
-  $('qlList').innerHTML=(QMAP[f]||[7,12]).map(n=>`<li><a href="#q${n}"><b>Q.${String(n).padStart(3,'0')}</b><span>${T[n-1]}</span></a></li>`).join('');
+  $('qlList').innerHTML=(()=>{const n=val('need')||'unsure',x=QFEEL[f]||7;let y=QNEED[n]||11;if(y===x)y=QALT[f]||7;return [x,y]})().map(n=>`<li><a href="#q${n}"><b>Q.${String(n).padStart(3,'0')}</b><span>${T[n-1]}</span></a></li>`).join('');
   document.querySelectorAll('.qt[data-q]').forEach(e=>{e.textContent=T[+e.dataset.q-1]});}
 function renderNote(){
   const f=val('feel')||'fine',n=val('need')||'unsure',x=NOTE[cur][f];
