@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A:AID QR 랜딩</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+/* Layout: 기획서 v1.0(2026.11.27) 기준. 파우치 QR을 찍은 휴대폰 한 화면 흐름: 첫 만남 → Skin Check-In 2문항 → 오늘의 피부 노트 → 케어 가이드·Skin Moment 타이머 → 제품 이해 → 사용 후 평가 → 문의.
+   딥 로얄블루(Pantone 288 C 참고) · 실버 · 화이트, 넓은 여백. 데스크톱은 가운데 520px 기둥. 라이트 단일 테마 고정 */
+:root{
+  --royal:#002D72;      /* Pantone 288 C 근사 */
+  --royal-2:#0A3C8F;
+  --royal-ink:#0B1F45;
+  --silver:#AEB8C6;
+  --silver-hi:#DCE2EA;
+  --mist:#F2F5F9;
+  --white:#FFFFFF;
+  --ink:#16223A;
+  --muted:#5B6678;
+  --line:#E1E6ED;
+  --on-royal:#EAF0F8;
+  --on-royal-muted:#A6B5CE;
+  --r:14px;
+  --glow:0 10px 30px -12px rgba(0,45,114,.35);
+  --f-display:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --f-label:"Jost","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","PingFang SC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden],.off{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--royal-ink);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:2px solid var(--silver);outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{text-wrap:balance;font-weight:500}
+ol,ul{margin:0;padding:0;list-style:none}
+img{display:block;max-width:100%}
+
+.page{max-width:520px;margin:0 auto;background:var(--white);box-shadow:0 0 80px rgba(0,0,0,.3)}
+.in{padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.sec{padding-block:64px}
+.label{font-family:var(--f-label);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--royal-2);font-weight:500}
+.h2{font-size:23px;line-height:1.4;margin-top:10px;color:var(--royal);font-weight:700;letter-spacing:-.01em}
+.en2{font-family:var(--f-display);font-size:19px;color:var(--muted);font-style:italic;margin-top:2px}
+.sub{color:var(--muted);font-size:14px;margin-top:10px}
+.fine{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+/* 상단 바 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--royal)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--royal);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
+.logo{font-family:var(--f-label);font-weight:500;font-size:19px;letter-spacing:.06em;color:var(--white)}
+.langs{display:flex;gap:2px;font-family:var(--f-label);font-size:12px}
+.langs button{color:var(--on-royal-muted);padding:6px 8px;min-width:32px;letter-spacing:.04em}
+.langs button[aria-pressed="true"]{color:var(--royal);background:var(--silver-hi)}
+
+/* 01 첫 만남 */
+.hero{background:var(--royal);color:var(--on-royal);position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 54px - env(safe-area-inset-top,0px));display:flex;flex-direction:column}
+.hero-ph{position:absolute;inset:0;z-index:-2;background:url(img/hero-model.jpg) 50% 22%/cover no-repeat;transform:scale(1.08);animation:kb 18s ease-out forwards;opacity:.55;filter:saturate(.75)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% 0%,rgba(150,180,230,.28),transparent 60%),linear-gradient(180deg,rgba(0,45,114,.55) 0%,rgba(0,45,114,.35) 38%,rgba(0,32,86,.92) 70%,#001E52 100%)}
+@keyframes kb{to{transform:scale(1)}}
+.hero .in{flex:1;display:flex;flex-direction:column}
+.hero .brandline{font-family:var(--f-label);font-size:10.5px;letter-spacing:.42em;color:var(--silver-hi);opacity:.85;text-transform:uppercase}
+.hero h1{animation:rise 1.1s .15s both}.hero .ask{animation:rise 1.1s .45s both}.hero .cta{animation:rise 1s .75s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .in{position:relative;z-index:1;padding-block:56px 34px;text-align:center}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:56px;line-height:1.02;color:var(--white);letter-spacing:.005em;margin-top:22px;text-shadow:0 2px 30px rgba(0,20,60,.35)}
+.hero .ask{margin-top:22px;font-size:15.5px;color:var(--on-royal);line-height:1.7}
+.waves{position:absolute;left:-10%;right:0;bottom:150px;height:120px;width:120%;opacity:.6;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(8%)}}
+.hero .cta{display:grid;gap:0;margin-top:auto;padding-top:110px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;padding:0 18px;font-size:14.5px;font-weight:500;letter-spacing:.02em;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn .sm{display:block;font-family:var(--f-label);font-size:11px;font-weight:400;letter-spacing:.08em;opacity:.7;margin-top:1px}
+#startCI{flex-direction:column;min-height:58px;line-height:1.3}
+.btn.white{background:var(--white);color:var(--royal);box-shadow:0 12px 30px -10px rgba(0,10,40,.5)}
+.btn.white:hover{background:var(--silver-hi)}
+.btn.royal{background:linear-gradient(135deg,var(--royal-2),var(--royal));color:var(--white);box-shadow:var(--glow)}
+.btn.royal:hover{background:var(--royal-2)}
+.asklead{margin-top:22px;font-size:12.5px;color:var(--on-royal-muted);letter-spacing:.02em}
+.asks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.asks a{font-size:13px;color:var(--white);padding:8px 14px;border:1px solid rgba(220,226,234,.35);border-radius:999px;background:rgba(255,255,255,.06);backdrop-filter:blur(6px);transition:background .2s}
+.asks a:hover{background:rgba(255,255,255,.16)}
+.asks a::before{content:"Q.";font-family:var(--f-display);font-style:italic;color:var(--silver);margin-right:5px}
+.cauT{margin-top:40px;font-size:18px;color:var(--royal);font-weight:700;scroll-margin-top:70px}
+.btn.ghost{box-shadow:none;color:var(--on-royal);text-decoration:underline;text-underline-offset:4px;min-height:40px;font-weight:400;font-size:13.5px}
+.btn.line{border-color:var(--royal);color:var(--royal);background:var(--white)}
+.btn[disabled],.btn[aria-disabled="true"]{box-shadow:none;background:var(--mist);color:#8A94A6;border-color:var(--line);cursor:not-allowed}
+
+/* Check-In 흐름 */
+.ci{background:var(--white)}
+.ci .in{padding-block:40px 56px}
+.ci-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-label);font-size:12px;color:var(--muted);letter-spacing:.08em}
+.prog{height:3px;background:var(--line);margin-top:12px;position:relative;border-radius:3px;overflow:hidden}
+.prog i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--silver),var(--royal-2));transition:width .3s}
+.ci h2{font-size:22px;line-height:1.35;color:var(--royal);font-weight:700;margin-top:26px}
+.ci .ko{font-size:14px;color:var(--muted);margin-top:6px}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opts label{position:relative;display:block}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{position:relative;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 44px 10px 14px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);font-size:14.5px;box-shadow:0 1px 2px rgba(11,31,69,.04);transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.opts label:active span{transform:scale(.985)}
+.opts span::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:#EEF3FA no-repeat center/20px 20px}
+.opts span::after{content:"";position:absolute;right:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid var(--silver-hi);transition:all .2s}
+.opts input[value="dry"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z%22/%3E%3Cpath d=%22M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5%22 opacity=%22.5%22/%3E%3C/svg%3E")}
+.opts input[value="oily"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227.5%22/%3E%3Cpath d=%22M8.5 10.5a3.5 3.5 0 0 1 3.5-3%22/%3E%3Cpath d=%22M12 15.5v.01%22/%3E%3C/svg%3E")}
+.opts input[value="sens"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 12c2-3 4-3 6 0s4 3 6 0 4-3 4-3%22/%3E%3Cpath d=%22M4 17c2-3 4-3 6 0s4 3 6 0 4-3 4-3%22 opacity=%22.5%22/%3E%3C/svg%3E")}
+.opts input[value="itch"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.6%22/%3E%3C/svg%3E")}
+.opts input[value="heat"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8%22/%3E%3C/svg%3E")}
+.opts input[value="dull"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z%22/%3E%3C/svg%3E")}
+.opts input[value="fine"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228%22/%3E%3Cpath d=%22M8.5 12.5l2.4 2.3 4.6-5%22/%3E%3C/svg%3E")}
+.opts input[value="moist"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z%22/%3E%3C/svg%3E")}
+.opts input[value="calm"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 19c0-8 6-13 14-14-1 8-6 14-14 14z%22/%3E%3Cpath d=%22M5 19l8-8%22/%3E%3C/svg%3E")}
+.opts input[value="simple"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227.5%22/%3E%3C/svg%3E")}
+.opts input[value="rest"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 15h16%22/%3E%3Cpath d=%22M7 15a5 5 0 0 1 10 0%22/%3E%3Cpath d=%22M12 5v2M5.5 8l1.3 1.3M18.5 8l-1.3 1.3%22/%3E%3C/svg%3E")}
+.opts input[value="unsure"]+span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228%22/%3E%3Cpath d=%22M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .8-1 1.5v.4%22/%3E%3Cpath d=%22M12 16.3v.01%22/%3E%3C/svg%3E")}
+
+.opts input:checked+span{background:linear-gradient(135deg,#F4F8FE,#E6EEFA);border-color:var(--royal-2);box-shadow:var(--glow)}
+.opts input:checked+span::before{background-color:var(--white)}
+.opts input:checked+span::after{border:5px solid var(--royal-2)}
+.ci-nav{display:flex;gap:10px;margin-top:22px}
+.ci-nav .btn{flex:1}
+.ci-nav .back{flex:0 0 auto;width:auto;padding:0 18px}
+.note-tag{font-family:var(--f-label);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.note h2{font-family:var(--f-label);font-size:30px;line-height:1.2;color:var(--royal);font-weight:500;margin-top:20px}
+.drop{width:64px;height:64px;margin:30px auto 0;display:block}
+.note h3{font-size:16px;color:var(--ink);font-weight:700;margin-top:28px}
+.note p.t{font-size:14px;color:var(--muted);margin-top:8px}
+.note .need{margin-top:16px;padding:14px 16px;border-radius:var(--r);background:var(--mist);font-size:13.5px;color:var(--ink)}
+.note .btn{margin-top:22px}
+.note .fine{text-align:center;margin-top:10px}
+.again{display:block;margin:14px auto 0;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* 케어 가이드 + Skin Moment */
+.care{background:linear-gradient(180deg,var(--mist),#FFFFFF 85%)}
+.guide{margin-top:26px;display:grid;gap:0;border-top:1px solid var(--royal)}
+.guide li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+.guide .n{font-family:var(--f-label);font-weight:300;font-size:22px;color:var(--royal-2);line-height:1.3}
+.guide h3{font-size:15px;color:var(--royal);font-weight:700}
+.guide p{font-size:13.5px;color:var(--muted);margin-top:2px}
+.moment{margin-top:32px;border-radius:22px;box-shadow:0 24px 50px -24px rgba(0,30,82,.6);background:radial-gradient(90% 60% at 50% 0%,rgba(140,170,225,.28),transparent 70%),linear-gradient(180deg,var(--royal-2),var(--royal) 60%,#001E52);color:var(--on-royal);padding:30px 22px 26px;text-align:center}
+.moment .label{color:var(--silver)}
+.dial{position:relative;width:200px;height:200px;margin:22px auto 0;max-width:100%}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial b{font-family:var(--f-label);font-weight:300;font-size:46px;color:var(--white);font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1}
+.dial small{font-family:var(--f-label);font-size:10px;letter-spacing:.2em;color:var(--on-royal-muted);margin-top:8px}
+.mins{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.mins button{border-radius:999px;font-family:var(--f-label);font-size:13px;color:var(--on-royal-muted);border:1px solid rgba(255,255,255,.2);padding:6px 14px}
+.mins button[aria-pressed="true"]{color:var(--royal);background:var(--silver-hi);border-color:var(--silver-hi)}
+.tctl{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:16px}
+.tctl .btn.reset{background:transparent;color:var(--on-royal);border-color:rgba(255,255,255,.3)}
+.moment .yours{font-family:var(--f-display);font-style:italic;font-size:19px;color:var(--silver-hi);margin-top:16px}
+.moment .fine{color:var(--on-royal-muted);margin-top:8px}
+.journal{margin-top:24px}
+.journal h3{font-size:15px;color:var(--royal);font-weight:700}
+.jl{margin-top:10px;display:grid;gap:8px}
+.jl details{background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
+.jl summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;font-size:14px;color:var(--ink)}
+.jl summary::-webkit-details-marker{display:none}
+.jl summary::after{content:"+";font-family:var(--f-label);font-weight:300;font-size:20px;color:var(--royal-2);line-height:1}
+.jl details[open] summary::after{content:"–"}
+.jl .body{padding:0 16px 16px;font-size:13.5px;color:var(--muted)}
+
+/* 제품 */
+.pname{margin-top:26px}
+.prod figure img{width:100%;aspect-ratio:4/3.6;object-fit:cover;margin-top:26px}
+.pname{font-family:var(--f-display);font-weight:500;font-size:28px;color:var(--royal);line-height:1.25;margin-top:22px}
+.pmeta{font-size:13px;color:var(--muted);margin-top:4px}
+.roles{margin-top:26px;display:grid;gap:10px}
+.role{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid transparent;border-image:linear-gradient(90deg,var(--silver),transparent) 1}
+.role{position:relative}
+.role .no{display:block;width:52px;height:52px;border-radius:50%;font-size:0;color:transparent;background:radial-gradient(circle at 35% 30%,#FFFFFF,#E4EBF6) no-repeat center;background-size:26px 26px;box-shadow:inset 0 0 0 1px var(--silver-hi),0 6px 16px -8px rgba(0,45,114,.35)}
+.role:nth-child(1) .no{background-size:26px 26px,cover;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z%22/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#FFFFFF,#E4EBF6)}
+.role:nth-child(2) .no{background-size:26px 26px,cover;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 19c0-8 6-13 14-14-1 8-6 14-14 14z%22/%3E%3Cpath d=%22M5 19l8-8%22/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#FFFFFF,#E4EBF6)}
+.role:nth-child(3) .no{background-size:26px 26px,cover;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9l8-4 8 4-8 4-8-4z%22/%3E%3Cpath d=%22M4 13l8 4 8-4%22 opacity=%22.7%22/%3E%3Cpath d=%22M4 17l8 4 8-4%22 opacity=%22.45%22/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#FFFFFF,#E4EBF6)}
+.role:nth-child(4) .no{background-size:26px 26px,cover;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A3C8F%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3c4.4 0 7 3.4 7 8 0 5.5-3.4 10-7 10s-7-4.5-7-10c0-4.6 2.6-8 7-8z%22/%3E%3Cpath d=%22M9 10.5h.01M15 10.5h.01M10 16c1.2.8 2.8.8 4 0%22/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#FFFFFF,#E4EBF6)}
+
+.role .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.role h3{font-family:var(--f-label);font-size:17px;color:var(--royal);font-weight:500}
+.role .k{font-size:12px;color:var(--royal-2);font-weight:700}
+.role .ing{font-size:13px;color:var(--ink);font-weight:500;margin-top:4px}
+.role p{font-size:13px;color:var(--muted);margin-top:2px}
+.prod .fine{margin-top:14px}
+
+/* 주의·전성분 */
+.cl{margin-top:14px;border-top:1px solid var(--royal)}
+.cl li{position:relative;padding:12px 0 12px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+.cl li::before{content:"";position:absolute;left:3px;top:21px;width:5px;height:5px;background:var(--royal-2);border-radius:50%}
+.acc{margin-top:12px;border:1px solid var(--line);border-radius:var(--r)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:14px 16px;font-size:14px;font-weight:500;color:var(--royal)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-family:var(--f-label);font-weight:300;font-size:20px;line-height:1}
+.acc[open] summary::after{content:"–"}
+.acc .body{padding:0 16px 16px}
+.ex{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.04em;color:#7A5A12;background:#FFF3D6;border:1px solid #F0DCA8;padding:0 6px;margin-left:6px;vertical-align:2px;line-height:1.6}
+.kv li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);font-size:13px}
+.kv li span:first-child{color:var(--muted)}
+.inci{font-size:12.5px;color:var(--ink);line-height:1.8}
+.voc{margin-top:30px;background:var(--white);border:1px solid var(--line);padding:18px}
+.voc h3{font-size:14px;color:var(--royal);font-weight:700}
+.bars{display:grid;gap:9px;margin-top:14px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:4px 10px;font-size:12.5px;align-items:center}
+.bars i{grid-column:1/-1;height:6px;background:var(--mist);position:relative}
+.bars i b{position:absolute;inset:0 auto 0 0;background:var(--royal-2)}
+.bars em{font-style:normal;font-family:var(--f-label);text-align:right;color:var(--royal);font-variant-numeric:tabular-nums}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:20px;font-family:var(--f-label);flex-wrap:wrap}
+.price b{font-size:28px;font-weight:400;color:var(--white);font-variant-numeric:tabular-nums}
+.price small{font-family:var(--f-body);font-size:12.5px;color:var(--on-royal-muted)}
+.ph{background:var(--mist);border:1px dashed var(--silver);padding:12px;font-size:12.5px;color:var(--muted)}
+
+/* 사용 후 평가 */
+.fb{background:linear-gradient(180deg,#FFFFFF,var(--mist) 30%)}
+.fq{margin-top:22px;display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:14px;font-weight:500;color:var(--royal);padding:0;margin-bottom:8px}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.scale label,.zones label{position:relative}
+.scale input,.zones input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.scale span{border-radius:12px;transition:all .2s;display:flex;align-items:center;justify-content:center;height:42px;background:var(--white);border:1px solid var(--line);font-size:13px;text-align:center;line-height:1.25;padding:0 4px}
+.scale input:checked+span,.zones input:checked+span{background:var(--royal);border-color:var(--royal);color:var(--white)}
+.fit{margin-top:26px;display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;align-items:center}
+.face{width:124px;height:160px;filter:drop-shadow(0 10px 18px rgba(0,45,114,.12))}
+.face .z{fill:rgba(174,184,198,.18);stroke:none;transition:fill .25s}
+.face .z.on{fill:rgba(10,60,143,.55)}
+.face .ln{fill:none;stroke:#8F9CB0;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.zones{display:flex;flex-wrap:wrap;gap:6px}
+.zones span{border-radius:999px;transition:all .2s;display:inline-flex;align-items:center;height:36px;padding:0 12px;background:var(--white);border:1px solid var(--line);font-size:13px}
+.fb .btn{margin-top:26px}
+.thanks{margin-top:18px;border-radius:var(--r);background:var(--white);border:1px solid var(--royal-2);padding:16px;font-size:14px;color:var(--royal)}
+.fb .fine{margin-top:12px}
+
+/* 문의·구매 */
+.shop{background:radial-gradient(100% 70% at 50% 0%,rgba(140,170,225,.25),transparent 70%),linear-gradient(180deg,var(--royal),#001E52);color:var(--on-royal);text-align:center}
+.shop .label{color:var(--silver)}
+.shop .h2{color:var(--white)}
+.shop .sub{color:var(--on-royal-muted)}
+.shop .btns{display:grid;gap:10px;margin-top:22px}
+.shop .btn[aria-disabled="true"]{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:var(--on-royal-muted)}
+.shop .btn.oline{border-color:rgba(255,255,255,.35);color:var(--white)}
+.shop .btn.oline:hover{background:var(--white);color:var(--royal)}
+.closing{font-family:var(--f-display);font-weight:400;font-size:44px;line-height:1.08}
+.csline{margin-top:22px;font-size:13px;color:var(--on-royal-muted)}
+.csline a{color:var(--white);font-family:var(--f-label);letter-spacing:.02em}
+.cs{margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.cs .num{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cs .num a{font-family:var(--f-label);font-weight:300;font-size:26px;color:var(--white);font-variant-numeric:tabular-nums}
+.copy{font-size:12px;color:var(--silver-hi);border:1px solid rgba(255,255,255,.3);padding:6px 12px}
+.cs p{font-size:13px;color:var(--on-royal-muted);margin-top:4px}
+footer{background:#001B47;color:#8193B2;font-size:11.5px;line-height:1.85}
+footer .in{padding-block:26px 34px}
+footer .logo{font-size:15px;display:block;margin-bottom:8px;color:var(--silver-hi)}
+
+.draft{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--white);border:1px solid var(--line);font-size:10.5px;padding:5px 9px;color:var(--muted);box-shadow:0 4px 16px rgba(0,27,71,.18);max-width:210px;line-height:1.4}
+.scn-open{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;background:rgba(255,243,214,.55);color:#5C430B;border:1px solid rgba(232,207,142,.6);border-radius:999px;font-size:10.5px;padding:5px 10px;opacity:.6;backdrop-filter:blur(6px)}
+.scn-open:hover,.scn-open:focus-visible{opacity:1}
+.scn{position:fixed;inset:0;z-index:40;background:rgba(0,18,48,.55);display:flex;align-items:flex-end;justify-content:center}
+.scn[hidden]{display:none!important}
+.scn-in{background:var(--white);width:100%;max-width:520px;max-height:86%;overflow-y:auto;padding:22px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.scn-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.scn-hd h2{font-size:19px;color:var(--royal);font-weight:700;margin-top:4px}
+.scn-hd button{font-size:16px;color:var(--muted);padding:4px 8px}
+.scn-tag{font-size:11px;color:#7A5A12;background:#FFF3D6;display:inline-block;padding:1px 8px}
+.scn-lead{font-size:13px;color:var(--muted);margin-top:10px}
+.pc{margin-top:16px;border:1px solid var(--line);padding:16px}
+.pc .who{display:flex;flex-direction:column}
+.pc .who b{font-size:15px;color:var(--royal)}
+.pc .who span{font-size:12.5px;color:var(--muted)}
+.pc ol{counter-reset:c;margin-top:10px;display:grid;gap:6px}
+.pc li{counter-increment:c;display:grid;grid-template-columns:22px minmax(0,1fr);font-size:13px;line-height:1.55}
+.pc li::before{content:counter(c);font-family:var(--f-label);color:var(--royal-2)}
+.grp{margin-top:22px;font-size:12px;font-weight:700;color:var(--royal-2);letter-spacing:.04em}
+.pc .memo{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.pc .memo b{display:block;font-size:11px;color:var(--ink);margin-bottom:2px}
+.pc .why{margin-top:10px;font-size:12px;color:var(--ink);background:var(--mist);padding:8px 10px}
+.pc .play{margin-top:10px;width:100%;height:42px;background:var(--royal);color:var(--white);font-size:13.5px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+
+<div class="page">
+<div class="bar"><div class="in">
+  <span class="logo">A:AID</span>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="zh-Hans" aria-pressed="false">简</button>
+    <button type="button" data-lang="zh-Hant" aria-pressed="false">繁</button>
+  </div>
+</div></div>
+
+<!-- 01 브랜드와의 첫 만남 -->
+<section class="hero" id="top">
+  <div class="hero-ph" aria-hidden="true"></div>
+  <svg class="waves" id="waves" viewBox="0 0 520 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="in">
+    <p class="brandline">A:AID · Skin Check-In</p>
+    <h1>Listen to<br>your skin.</h1>
+    <p class="ask" data-k="heroAsk">오늘, 피부는 어떤 이야기를<br>하고 있나요?</p>
+    <div class="cta">
+      <a class="btn white" href="#checkin" id="startCI" data-k="ciStart">피부 체크인 시작<small class="sm">Start Skin Check-In</small></a>
+      <p class="asklead" data-k="askLead">궁금한 것부터 눌러 보세요</p>
+      <nav class="asks" aria-label="Questions">
+        <a href="#care" data-k="ask1">어떻게 쓰나요?</a>
+        <a href="#moment" data-k="ask2">얼마나 붙여 두나요?</a>
+        <a href="#product" data-k="ask3">무엇이 들어 있나요?</a>
+        <a href="#caution" data-k="ask4">써도 괜찮을까요?</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- 02~04 Skin Check-In -->
+<section class="ci" id="checkin" aria-live="polite">
+  <div class="in">
+    <!-- Q1 -->
+    <div id="step1">
+      <div class="ci-top"><span>A:AID SKIN CHECK-IN</span><span>01 / 02</span></div>
+      <div class="prog"><i style="width:50%"></i></div>
+      <h2>How has your skin felt today?</h2>
+      <p class="ko" data-k="q1">오늘 피부는 어떻게 느껴졌나요?</p>
+      <div class="opts" role="radiogroup">
+        <label><input type="radio" name="feel" id="f-dry" value="dry"><span data-k="f_dry">건조하고 당겨요</span></label>
+        <label><input type="radio" name="feel" id="f-oily" value="oily"><span data-k="f_oily">번들거리는데 속은 당겨요</span></label>
+        <label><input type="radio" name="feel" id="f-sens" value="sens"><span data-k="f_sens">예민하게 느껴져요</span></label>
+        <label><input type="radio" name="feel" id="f-itch" value="itch"><span data-k="f_itch">가려워요</span></label>
+        <label><input type="radio" name="feel" id="f-heat" value="heat"><span data-k="f_heat">열감이 느껴져요</span></label>
+        <label><input type="radio" name="feel" id="f-dull" value="dull"><span data-k="f_dull">푸석하고 지쳐 보여요</span></label>
+        <label><input type="radio" name="feel" id="f-fine" value="fine"><span data-k="f_fine">특별한 불편감은 없어요</span></label>
+      </div>
+      <div class="ci-nav"><button class="btn royal" type="button" id="next1" disabled data-k="next">다음</button></div>
+    </div>
+    <!-- Q2 -->
+    <div id="step2" hidden>
+      <div class="ci-top"><span>A:AID SKIN CHECK-IN</span><span>02 / 02</span></div>
+      <div class="prog"><i style="width:100%"></i></div>
+      <h2>What does your skin need right now?</h2>
+      <p class="ko" data-k="q2">지금 피부에 무엇이 필요하다고 느끼나요?</p>
+      <div class="opts" role="radiogroup">
+        <label><input type="radio" name="need" id="n-moist" value="moist"><span data-k="n_moist">충분한 수분</span></label>
+        <label><input type="radio" name="need" id="n-calm" value="calm"><span data-k="n_calm">편안하고 순한 관리</span></label>
+        <label><input type="radio" name="need" id="n-simple" value="simple"><span data-k="n_simple">순하고 간단한 스킨케어</span></label>
+        <label><input type="radio" name="need" id="n-rest" value="rest"><span data-k="n_rest">잠시 쉬어가는 시간</span></label>
+        <label><input type="radio" name="need" id="n-unsure" value="unsure"><span data-k="n_unsure">잘 모르겠어요</span></label>
+      </div>
+      <div class="ci-nav"><button class="btn line back" type="button" id="back2" data-k="back">이전</button><button class="btn royal" type="button" id="next2" disabled data-k="seeNote">오늘의 피부 노트 보기</button></div>
+    </div>
+    <!-- 결과 -->
+    <div id="step3" class="note" hidden>
+      <div class="ci-top"><span>A:AID</span><span class="note-tag">Today's Skin Note</span></div>
+      <h2 id="noteEn">Your skin is asking for hydration.</h2>
+      <svg class="drop" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#E8EEF7"/><path d="M32 14c6 8 11 14 11 20a11 11 0 0 1-22 0c0-6 5-12 11-20z" fill="#0A3C8F" opacity=".85"/></svg>
+      <h3 id="noteH"></h3>
+      <p class="t" id="noteP"></p>
+      <p class="need" id="noteNeed"></p>
+      <a class="btn royal" href="#product" id="noteCta" data-k="toProduct">A:AID 마스크팩 알아보기</a>
+      <p class="fine" data-k="noteFine">자가 응답 기반의 일반적인 관리 정보입니다. 진단이나 치료를 대신하지 않습니다.</p>
+      <button type="button" class="again" id="again" data-k="again">다시 체크하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- Care Guide + Skin Moment -->
+<section class="sec care" id="care">
+  <div class="in">
+    <p class="label">Care Guide</p>
+    <h2 class="h2" data-k="careTitle">어떻게 쓰면 되나요?</h2>
+    <ol class="guide">
+      <li><span class="n">01</span><div><h3 data-k="g1h">세안 후 피부 정돈</h3><p data-k="g1p">세안 후 피부결을 가볍게 정돈합니다.</p></div></li>
+      <li><span class="n">02</span><div><h3 data-k="g2h">개봉 후 얼굴에 부착</h3><p data-k="g2p">시트를 펼쳐 눈과 입 위치를 맞추고 얼굴에 밀착합니다.</p></div></li>
+      <li><span class="n">03</span><div><h3 data-k="g3h">권장 시간 후 제거</h3><p data-k="g3p">10~20분 후 시트를 떼고, 남은 내용물은 가볍게 두드려 흡수시킵니다.</p></div></li>
+    </ol>
+    <p class="fine" style="margin-top:10px" data-k="g4">사용 중 불편감이 있으면 바로 제거하고, 아래 주의사항을 따라 주세요.</p>
+
+    <div class="moment" id="moment">
+      <p class="label">A:AID Skin Moment</p>
+      <div class="dial">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/><circle id="arc" cx="100" cy="100" r="90" fill="none" stroke="#DCE2EA" stroke-width="3" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg>
+        <div class="t"><b id="clock">15:00</b><small>A MOMENT FOR YOU</small></div>
+      </div>
+      <div class="mins" role="group" aria-label="minutes">
+        <button type="button" data-min="10" aria-pressed="false">10</button>
+        <button type="button" data-min="15" aria-pressed="true">15</button>
+        <button type="button" data-min="20" aria-pressed="false">20</button>
+      </div>
+      <div class="tctl"><button type="button" class="btn white" id="tStart" data-k="tStart">시작</button><button type="button" class="btn reset" id="tReset" data-k="tReset">처음으로</button></div>
+      <a class="btn white" id="toFb" href="#feedback" hidden style="margin-top:12px" data-k="toFb">사용 후 느낌 남기기</a>
+      <p class="yours">Take a moment for yourself.</p>
+      <p class="fine" data-k="tFine">권장 사용 시간 10~20분 안에서 고를 수 있어요. 타이머가 도는 동안 화면이 꺼지지 않고, 끝나면 진동으로 알려 드려요.</p>
+    </div>
+
+    <div class="journal">
+      <h3>Skin Journal <span style="font-weight:400;color:var(--muted);font-size:13px" data-k="jSub">· 기다리는 동안 읽는 1분 이야기</span></h3>
+      <div class="jl">
+        <details><summary data-k="j1h">피부의 수분은 어디에 머물까</summary><div class="body" data-k="j1p">피부 가장 바깥의 각질층은 수분을 붙잡아 두는 역할을 합니다. 건조한 공기나 잦은 세안으로 이 수분이 쉽게 날아가면 당김을 느끼게 됩니다.</div></details>
+        <details><summary data-k="j2h">히알루론산은 어떤 성분일까</summary><div class="body" data-k="j2p">물과 잘 결합하는 성질을 가진 보습 성분입니다. 분자 크기나 형태가 다른 여러 종류가 화장품에 쓰입니다.</div></details>
+        <details><summary data-k="j3h">예민하게 느껴지는 날의 관리</summary><div class="body" data-k="j3p">새 제품을 한꺼번에 늘리기보다 쓰던 제품을 줄이고, 순한 보습에 집중하는 편이 좋습니다. 붉어짐이나 열감이 계속되면 전문의와 상담하세요.</div></details>
+        <details><summary data-k="j4h">마스크를 뗀 뒤 1분</summary><div class="body" data-k="j4p">남은 내용물은 문지르기보다 손바닥으로 가볍게 눌러 흡수시키세요. 그다음 평소 쓰는 크림으로 마무리하면 촉촉함을 오래 느끼기 좋습니다.</div></details>
+        <details><summary data-k="j5h">겨울 실내 공기와 피부</summary><div class="body" data-k="j5p">난방을 켠 실내는 습도가 크게 낮아집니다. 가습기를 쓰거나 물을 자주 마시고, 세안 직후 바로 보습하는 습관이 도움이 됩니다.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 제품 -->
+<section class="sec prod" id="product">
+  <div class="in">
+    <p class="label">Product</p>
+    <h2 class="h2" data-k="prodTitle">이 마스크엔 무엇이 들어 있나요?</h2>
+    <p class="pname">Hydration &amp; Skin Support Mask</p>
+    <p class="pmeta" data-k="pmeta">25 g × 5매 · 향료 무첨가</p>
+    <div class="roles">
+      <article class="role"><span class="no">01</span><div><div class="head"><h3>Hydration</h3><span class="k" data-k="r1k">수분을 더하다</span></div><p class="ing" data-k="r1i">10종 히알루론산 · 글리세린 · 베타인</p><p data-k="r1p">수분을 머금고 유지하도록 돕는 보습 설계.</p></div></article>
+      <article class="role"><span class="no">02</span><div><div class="head"><h3>Comfort</h3><span class="k" data-k="r2k">편안함을 더하다</span></div><p class="ing" data-k="r2i">판테놀 · 알란토인</p><p data-k="r2p">건조하고 거칠게 느껴지는 날을 생각한 컨디셔닝 성분 구성.</p></div></article>
+      <article class="role"><span class="no">03</span><div><div class="head"><h3>Skin Support</h3><span class="k" data-k="r3k">피부를 돌보다</span></div><p class="ing" data-k="r3i">글리세린 · 카프릴릭/카프릭트라이글리세라이드</p><p data-k="r3p">수분 성분과 유연 성분을 함께 담아, 촉촉함이 머물도록 생각한 처방.</p></div></article>
+      <article class="role"><span class="no">04</span><div><div class="head"><h3>Designed to Fit</h3><span class="k" data-k="r4k">얼굴을 이해하다</span></div><p class="ing" data-k="r4i">A:AID 시트 구조</p><p data-k="r4p">얼굴 형태와 착용 편의를 생각한 시트.</p></div></article>
+    </div>
+    <p class="fine" data-k="prodFine">엑토인, 세라마이드엔피는 소량 들어 있습니다. 성분의 일반적인 특성에 대한 설명이며, 이 제품의 효능·효과를 나타내지 않습니다. 향료 무첨가가 모든 피부에 자극이 없다는 뜻은 아닙니다.</p>
+
+    <h3 class="cauT" id="caution" data-k="cauTitle">내 피부에 써도 괜찮을까요?</h3>
+    <ul class="cl">
+      <li data-k="c1">사용 중 또는 사용 후 직사광선에 의해 사용 부위가 붉어지거나 붓거나 가려운 등 이상 증상이 있으면 전문의 등과 상담하세요.</li>
+      <li data-k="c2">상처가 있는 부위 등에는 사용을 자제하세요.</li>
+      <li data-k="c3">시술을 받았다면 사용 여부와 시점을 담당 의료진에게 먼저 확인하세요.</li>
+      <li data-k="c4">어린이의 손이 닿지 않는 곳에, 직사광선을 피해 보관하세요.</li>
+    </ul>
+    <details class="acc"><summary data-k="fullIng">전성분</summary><div class="body"><p class="inci" data-k="inci">정제수, 글리세린, 메틸프로판다이올, 카프릴릭/카프릭트라이글리세라이드, 부틸렌글라이콜, 다이프로필렌글라이콜, 다이메티콘, 1,2-헥산다이올, 하이드록시아세토페논, 판테놀, 글리세릴스테아레이트, 세테아릴올리베이트, 팔미틱애씨드, 솔비탄올리베이트, 스테아릭애씨드, 폴리솔베이트20, 하이드로제네이티드레시틴, 알란토인, 베타인, 아크릴레이트/C10-30알킬아크릴레이트크로스폴리머, 알지닌, 하이드록시에틸아크릴레이트/소듐아크릴로일다이메틸타우레이트코폴리머, 다이소듐이디티에이, 잔탄검, 다이포타슘글리시리제이트, 토코페릴아세테이트, 폴리솔베이트60, 솔비탄아이소스테아레이트, 다이메틸실란올하이알루로네이트, 하이드롤라이즈드하이알루로닉애씨드, 하이드롤라이즈드소듐하이알루로네이트, 엑토인, 하이알루로닉애씨드, 포타슘하이알루로네이트, 소듐하이알루로네이트, 하이드록시프로필트라이모늄하이알루로네이트, 소듐하이알루로네이트크로스폴리머, 세라마이드엔피, 소듐하이알루로네이트다이메틸실란올, 소듐아세틸레이티드하이알루로네이트</p></div></details>
+    <details class="acc"><summary data-k="pkg">제품 표시 정보</summary><div class="body"><ul class="kv">
+      <li><span data-k="kCap">내용량</span><span data-k="vCap">25 g × 5매</span></li>
+      <li><span data-k="kExp">사용기한</span><span data-k="vExp">포장에 별도 표기 · 개봉 후 바로 사용</span></li>
+      <li><span data-k="kLot">제조번호</span><span data-k="vLot">파우치 뒷면 표기</span></li>
+      <li><span data-k="kMaker">제조업자</span><span data-k="vMaker">씨엔텍 (C&amp;Tech Corporation)</span></li>
+      <li><span data-k="kSeller">책임판매업자</span><span data-k="vSeller">주식회사 에이에이드</span></li>
+      <li><span data-k="kOrigin">제조국</span><span data-k="vOrigin">대한민국</span></li>
+    </ul></div></details>
+  </div>
+</section>
+
+<!-- 사용 후 평가 -->
+<section class="sec fb" id="feedback">
+  <div class="in">
+    <p class="label">After Use</p>
+    <h2 class="h2">How does your skin feel now?</h2>
+    <p class="sub" data-k="fbSub">사용 후 피부가 어떻게 느껴지는지 알려 주세요. 모든 질문은 선택 응답이며, 이름·연락처·사진은 받지 않습니다.</p>
+    <form id="fbForm" novalidate>
+      <div class="fq">
+        <fieldset><legend data-k="fq2">피부에 편안하게 느껴졌나요?</legend><div class="scale"><label><input type="radio" name="a2" id="a2y" value="y"><span data-k="yes">그래요</span></label><label><input type="radio" name="a2" id="a2m" value="m"><span data-k="mid">보통</span></label><label><input type="radio" name="a2" id="a2n" value="n"><span data-k="no">아니요</span></label></div></fieldset>
+        <fieldset><legend data-k="fq3">시트가 얼굴에 잘 맞았나요?</legend><div class="scale"><label><input type="radio" name="a3" id="a3y" value="y"><span data-k="yes">그래요</span></label><label><input type="radio" name="a3" id="a3m" value="m"><span data-k="mid">보통</span></label><label><input type="radio" name="a3" id="a3n" value="n"><span data-k="no">아니요</span></label></div></fieldset>
+        <fieldset><legend data-k="fq5">다시 사용하고 싶으신가요?</legend><div class="scale"><label><input type="radio" name="a5" id="a5y" value="y"><span data-k="yes">그래요</span></label><label><input type="radio" name="a5" id="a5m" value="m"><span data-k="mid">보통</span></label><label><input type="radio" name="a5" id="a5n" value="n"><span data-k="no">아니요</span></label></div></fieldset>
+      </div>
+      <fieldset class="fit">
+        <svg class="face" viewBox="0 0 124 160" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3FA"/></linearGradient></defs>
+          <path d="M62 6C35 6 18 26 18 58c0 20 4 38 12 54 8 17 19 30 32 36 13-6 24-19 32-36 8-16 12-34 12-54 0-32-17-52-44-52z" fill="url(#fg)" stroke="#AEB8C6" stroke-width="1.2"/>
+          <path class="z" data-z="forehead" d="M34 40c4-16 15-24 28-24s24 8 28 24c-8 5-18 7-28 7s-20-2-28-7z"/>
+          <path class="z" data-z="eyes" d="M30 64c4-6 10-8 16-8s11 3 14 8c-4 4-9 6-15 6s-11-2-15-6z"/><path class="z" data-z="eyes" d="M94 64c-4-6-10-8-16-8s-11 3-14 8c4 4 9 6 15 6s11-2 15-6z"/>
+          <path class="z" data-z="nose" d="M57 70h10l4 26c-3 3-6 4-9 4s-6-1-9-4z"/>
+          <path class="z" data-z="cheeks" d="M24 78c6-3 14-3 22 0l2 26c-6 5-14 6-20 3-3-9-4-19-4-29z"/><path class="z" data-z="cheeks" d="M100 78c-6-3-14-3-22 0l-2 26c6 5 14 6 20 3 3-9 4-19 4-29z"/>
+          <path class="z" data-z="mouth" d="M44 112c5-6 11-8 18-8s13 2 18 8c-4 7-10 11-18 11s-14-4-18-11z"/>
+          <path class="z" data-z="chin" d="M46 128c5 4 10 6 16 6s11-2 16-6c-4 8-10 14-16 17-6-3-12-9-16-17z"/>
+          <path class="ln" d="M36 63c5-4 15-4 20 0M68 63c5-4 15-4 20 0"/>
+          <path class="ln" d="M60 74l-3 18c2 2 4 3 5 3M53 115c6 3 12 3 18 0"/>
+        </svg>
+        <div><legend data-k="fq4">시트가 잘 맞지 않은 부위를 골라 주세요</legend>
+          <div class="zones">
+            <label><input type="checkbox" name="zone" id="zf" value="forehead"><span data-k="z_forehead">이마</span></label>
+            <label><input type="checkbox" name="zone" id="ze" value="eyes"><span data-k="z_eyes">눈가</span></label>
+            <label><input type="checkbox" name="zone" id="zn" value="nose"><span data-k="z_nose">코</span></label>
+            <label><input type="checkbox" name="zone" id="zc" value="cheeks"><span data-k="z_cheeks">볼</span></label>
+            <label><input type="checkbox" name="zone" id="zm" value="mouth"><span data-k="z_mouth">입 주변</span></label>
+            <label><input type="checkbox" name="zone" id="zj" value="chin"><span data-k="z_chin">턱</span></label>
+            <label><input type="checkbox" name="zone" id="z0" value="none"><span data-k="z_none">불편한 부위 없음</span></label>
+          </div>
+        </div>
+      </fieldset>
+      <button class="btn royal" type="submit" id="fbSend" data-k="send">응답 보내기</button>
+      <div class="thanks" id="thanks" hidden data-k="thanks">고맙습니다. 남겨 주신 이야기는 시트와 처방을 다듬는 데 참고하겠습니다.</div>
+      <p class="fine" data-k="fbFine">응답은 제품 경험 개선을 위한 의견으로만 쓰이며, 효능을 입증하는 자료로 쓰지 않습니다. 불편함이 계속되면 사용을 중단하고 전문의와 상담하세요.</p>
+    </form>
+
+  </div>
+</section>
+
+<!-- 마무리: 브랜드 메시지 -->
+<section class="sec shop" id="shop">
+  <div class="in">
+    <p class="label">A:AID</p>
+    <h2 class="h2 closing">Listen to your skin.</h2>
+    <p class="sub" data-k="closeSub">피부에 대해 궁금한 게 생기면 언제든 다시 물어보세요. A:AID가 귀 기울이고, 그날의 피부에 맞는 관리를 함께 찾아 드릴게요.</p>
+    <div class="btns">
+      <a class="btn oline" href="#checkin" data-k="toCI">Skin Check-In 다시 하기</a>
+    </div>
+    <p class="csline"><span data-k="csLine">더 궁금한 점은 전화로</span> <a href="tel:07080953520">070-8095-3520</a></p>
+  </div>
+</section>
+
+<footer><div class="in">
+  <span class="logo">A:AID</span>
+  <div data-k="biz1">주식회사 에이에이드 (A-Aid Co., Ltd.)</div>
+  <div>© A:AID · Listen to your skin.</div>
+</div></footer>
+</div>
+
+
+
+<script>
+/* ===== 문구 (한국어는 HTML 원문을 그대로 씀) ===== */
+const T={
+en:{cauTitle:"Is it okay for my skin?",ask4:"Is it okay for me?",ask3:"What is in it?",ask2:"How long do I leave it on?",ask1:"How do I use it?",askLead:"Start with whatever you are curious about",csLine:"More questions? Call us",closeSub:"Whenever you have a question about your skin, come back and ask. A:AID listens and helps you find the care that suits your skin that day.",f_itch:"Itchy",f_oily:"Shiny on the surface, tight underneath",ciStart:"Start Skin Check-In",toFb:"Tell us how it felt",heatNeed:"Don't rush to use a mask today. Check first whether it suits you, and read the precautions below.",toCaution:"Read the precautions first",j4h:"The minute after you remove the mask",j4p:"Press the remaining essence in with your palms instead of rubbing, then finish with your usual cream to keep the moist feeling longer.",j5h:"Winter indoor air and your skin",j5p:"Heated rooms get very dry. A humidifier, drinking water often and moisturizing right after cleansing all help.",inci:"Water, Glycerin, Methylpropanediol, Caprylic/Capric Triglyceride, Butylene Glycol, Dipropylene Glycol, Dimethicone, 1,2-Hexanediol, Hydroxyacetophenone, Panthenol, Glyceryl Stearate, Cetearyl Olivate, Palmitic Acid, Sorbitan Olivate, Stearic Acid, Polysorbate 20, Hydrogenated Lecithin, Allantoin, Betaine, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Disodium EDTA, Xanthan Gum, Dipotassium Glycyrrhizate, Tocopheryl Acetate, Polysorbate 60, Sorbitan Isostearate, Dimethylsilanol Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Ectoin, Hyaluronic Acid, Potassium Hyaluronate, Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Sodium Hyaluronate Crosspolymer, Ceramide NP, Sodium Hyaluronate Dimethylsilanol, Sodium Acetylated Hyaluronate",inciNote:"Sample list for layout only. Replace with the actual ingredient list and pouch label.",pkg:"Label information",kCap:"Net content",vCap:"25 g × 5 sheets",kExp:"Shelf life",vExp:"Printed on the package · use right after opening",kLot:"Batch no.",vLot:"On the back of the pouch",kMaker:"Manufacturer",vMaker:"C&Tech Corporation",kSeller:"Distributor",vSeller:"A-Aid Co., Ltd.",kOrigin:"Made in",vOrigin:"Republic of Korea",vocT:"How others answered",v1:"The sheet fit my face well",v2:"I would use it again",v3:"It did not fit well around the eyes",vocFine:"Sample numbers for layout. They will be replaced by real responses and reflect user opinions, not efficacy results.",won:" KRW",priceNote:"Box of 5 · 4,000 KRW per sheet",csMail:"Email hello@aaid.kr · clinic supply inquiries welcome",biz3:"Business reg. no. 000-00-00000 · mail-order reg. no. 0000-Seoul Gangnam-0000",csNote:"Weekdays 10:00–17:00 · lunch 12:30–13:30 · closed weekends and holidays",draft:"QR landing draft v3 · replace yellow sample items with real information",heroAsk:"What is your skin<br>telling you today?",toCare:"See how to use",q1:"How has your skin felt today?",f_dry:"Dry and tight",f_sens:"It feels sensitive",f_heat:"It feels warm",f_dull:"Dull and tired-looking",f_fine:"No particular discomfort",next:"Next",q2:"What do you feel your skin needs right now?",n_moist:"Plenty of moisture",n_calm:"Gentle, mild care",n_simple:"Mild, simple skincare",n_rest:"A moment to rest",n_unsure:"I'm not sure",back:"Back",seeNote:"See today's skin note",toProduct:"Discover the A:AID mask",noteFine:"General care information based on your own answers. It does not replace diagnosis or treatment.",again:"Check in again",careTitle:"How do I use it?",g1h:"Prep after cleansing",g1p:"After cleansing, lightly prep your skin.",g2h:"Open and apply",g2p:"Unfold the sheet, line up the eye and mouth openings, and smooth it onto your face.",g3h:"Remove after the recommended time",g3p:"Remove after 10–20 minutes and gently pat in the remaining essence.",g4:"If you feel any discomfort, remove it right away and follow the precautions below.",tStart:"Start",tPause:"Pause",tResume:"Resume",tReset:"Reset",tFine:"Choose within the recommended 10–20 minutes. The screen stays on while the timer runs, and your phone vibrates when it ends.",tDone2:"Time's up. Remove the sheet gently and pat in the remaining essence.",tDone:"Time's up. Remove the sheet gently, then tell us how it felt.",jSub:"· a one-minute read while you wait",j1h:"Where does skin hold its moisture?",j1p:"The outermost layer of skin helps hold on to water. Dry air or frequent cleansing can let that moisture escape, and skin starts to feel tight.",j2h:"What is hyaluronic acid?",j2p:"A moisturizing ingredient that binds well with water. Several types with different molecule sizes and forms are used in cosmetics.",j3h:"Care on days your skin feels sensitive",j3p:"Rather than adding new products all at once, cut back and focus on gentle moisture. If redness or warmth continues, see a dermatologist.",prodTitle:"What is in this mask?",sheetAlt:"A:AID mask sheet and pouch",pmeta:"25 g × 5 sheets · no added fragrance",r1k:"Add moisture",r1i:"10 hyaluronic acids · glycerin · betaine",r1p:"Formulated to help hold and keep moisture.",r2k:"Add comfort",r2i:"Panthenol · allantoin",r2p:"Conditioning ingredients chosen for days skin feels dry and rough.",r3k:"Care for skin",r3i:"Glycerin · caprylic/capric triglyceride",r3p:"Pairs a humectant with an emollient so the moist feeling stays.",r4k:"Understand the face",r4i:"A:AID sheet structure",r4p:"A sheet designed around face shape and comfortable wear.",prodFine:"Ectoin and ceramide NP are included in small amounts. General characteristics of ingredients, not the effects of this product. No added fragrance does not mean non-irritating for every skin.",c1:"If redness, swelling, itching or other abnormal symptoms appear during or after use, including from direct sunlight, consult a dermatologist.",c2:"Avoid use on areas with wounds.",c3:"If you have had a skin procedure, ask your clinician whether and when to use it.",c4:"Keep out of reach of children and away from direct sunlight.",fullIng:"Full ingredients",fullIngPh:"To be entered in the same order as the pouch once the final list is confirmed. (placeholder)",fbSub:"Tell us how your skin feels after use. Every question is optional, and we never ask for your name, contact details or photos.",fq1:"Did your skin feel less tight than before use?",fq2:"Did it feel comfortable on your skin?",fq3:"Did the sheet fit your face well?",fq5:"Would you use it again?",yes:"Yes",mid:"Somewhat",no:"No",fq4:"Select any areas where the sheet didn't fit",z_forehead:"Forehead",z_eyes:"Eyes",z_nose:"Nose",z_cheeks:"Cheeks",z_mouth:"Around mouth",z_chin:"Chin",z_none:"No problem areas",send:"Send",thanks:"Thank you. Your notes will help us refine the sheet and formula.",fbFine:"Responses are used only as opinions to improve the product experience, never as proof of efficacy. If discomfort continues, stop use and see a dermatologist.",shopTitle:"Discover more of A:AID",shopSub:"The official website and store open once sales preparation is complete.",shopSoon:"Official store opening soon",toCI:"Do the Skin Check-In again",copy:"Copy number",copied:"Copied",csIntl:"Overseas customers are welcome to call.",biz1:"A-Aid Co., Ltd.",biz2:"CEO 권두호 · 2F, 22-6 Apgujeong-ro 28-gil, Gangnam-gu, Seoul"},
+"zh-Hans":{cauTitle:"适合我的肌肤吗？",ask4:"我能用吗？",ask3:"里面有什么成分？",ask2:"要敷多久？",ask1:"怎么使用？",askLead:"从你好奇的问题开始",csLine:"更多问题请致电",closeSub:"对肌肤有任何疑问，随时回来问我们。A:AID 会倾听，并帮你找到适合当天肌肤的护理。",f_itch:"发痒",f_oily:"表面出油，里面却紧绷",ciStart:"开始肌肤检测<small class=\"sm\">Start Skin Check-In</small>",toFb:"留下使用感受",heatNeed:"今天请不要急着使用面膜。请先确认是否适合使用，并阅读下方注意事项。",toCaution:"先查看注意事项",j4h:"取下面膜后的 1 分钟",j4p:"剩余精华不要揉搓，用手掌轻压帮助吸收，再用平时的面霜收尾，水润感更持久。",j5h:"冬季室内空气与肌肤",j5p:"开暖气的室内湿度会明显下降。使用加湿器、多喝水、洁面后立即保湿都会有帮助。",inciNote:"仅为版面示例，请替换为实际成分表与包装标示。",pkg:"产品标示信息",kCap:"净含量",vCap:"25 g × 5 片",kExp:"保质期",vExp:"见包装标示 · 开封后立即使用",kLot:"生产批号",vLot:"见包装袋背面",kMaker:"生产商",vMaker:"C&Tech Corporation",kSeller:"经销商",vSeller:"A-Aid Co., Ltd.",kOrigin:"产地",vOrigin:"韩国",vocT:"其他用户这样回答",v1:"面膜很贴合脸部",v2:"还想再次使用",v3:"眼周不太贴合",vocFine:"仅为版面示例数字。收集到真实回答后将替换，仅代表使用意见，不代表功效结果。",won:" 韩元",priceNote:"5 片 1 盒 · 每片 4,000 韩元",csMail:"邮箱 hello@aaid.kr · 欢迎医院供货咨询",biz3:"营业执照号 000-00-00000 · 通信销售业申报号 0000-首尔江南-0000",csNote:"工作日 10:00–17:00 · 午休 12:30–13:30 · 周末及节假日休息",draft:"QR 落地页草案 v3 · 黄色示例需替换为真实信息",inci:"Water, Glycerin, Methylpropanediol, Caprylic/Capric Triglyceride, Butylene Glycol, Dipropylene Glycol, Dimethicone, 1,2-Hexanediol, Hydroxyacetophenone, Panthenol, Glyceryl Stearate, Cetearyl Olivate, Palmitic Acid, Sorbitan Olivate, Stearic Acid, Polysorbate 20, Hydrogenated Lecithin, Allantoin, Betaine, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Disodium EDTA, Xanthan Gum, Dipotassium Glycyrrhizate, Tocopheryl Acetate, Polysorbate 60, Sorbitan Isostearate, Dimethylsilanol Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Ectoin, Hyaluronic Acid, Potassium Hyaluronate, Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Sodium Hyaluronate Crosspolymer, Ceramide NP, Sodium Hyaluronate Dimethylsilanol, Sodium Acetylated Hyaluronate",heroAsk:"今天，你的肌肤<br>在诉说什么？",toCare:"直接查看使用方法",q1:"今天肌肤感觉如何？",f_dry:"干燥紧绷",f_sens:"感觉敏感",f_heat:"感觉发热",f_dull:"暗沉疲惫",f_fine:"没有特别不适",next:"下一步",q2:"你觉得肌肤现在需要什么？",n_moist:"充足的水分",n_calm:"舒适温和的护理",n_simple:"温和简单的护肤",n_rest:"稍作休息的时间",n_unsure:"不太确定",back:"上一步",seeNote:"查看今日肌肤笔记",toProduct:"了解 A:AID 面膜",noteFine:"基于自我回答的一般护理信息，不能代替诊断或治疗。",again:"重新检测",careTitle:"怎么使用？",g1h:"洁面后整理肌肤",g1p:"洁面后轻轻整理肌肤。",g2h:"打开并敷上",g2p:"展开面膜，对准眼部和嘴部位置，贴合面部。",g3h:"到建议时间后取下",g3p:"10～20 分钟后取下，轻拍剩余精华帮助吸收。",g4:"使用中如有不适，请立即取下并遵循以下注意事项。",tStart:"开始",tPause:"暂停",tResume:"继续",tReset:"重置",tFine:"可在建议的 10～20 分钟内选择。计时期间屏幕保持常亮，结束时手机会振动提醒。",tDone2:"时间到了，请轻轻取下面膜，并轻拍让剩余精华吸收。",tDone:"时间到了，请轻轻取下面膜，并告诉我们使用感受。",jSub:"· 等待时阅读的 1 分钟小知识",j1h:"肌肤的水分停留在哪里？",j1p:"肌肤最外层的角质层负责留住水分。干燥的空气或频繁洁面会让水分流失，于是感到紧绷。",j2h:"透明质酸是什么成分？",j2p:"一种易与水结合的保湿成分。化妆品中会使用分子大小和形态不同的多种类型。",j3h:"肌肤感觉敏感时的护理",j3p:"与其一次增加新产品，不如减少用品，专注温和保湿。如持续发红或发热，请咨询皮肤科医生。",prodTitle:"这款面膜里有什么？",sheetAlt:"A:AID 面膜片与包装袋",pmeta:"25 g × 5 片 · 不添加香料",r1k:"补充水分",r1i:"10 种透明质酸 · 甘油 · 甜菜碱",r1p:"帮助锁住并保持水分的保湿设计。",r2k:"带来舒适",r2i:"泛醇 · 尿囊素",r2p:"为干燥粗糙的日子考虑的调理成分组合。",r3k:"呵护肌肤",r3i:"甘油 · 辛酸/癸酸甘油三酯",r3p:"同时含有保湿成分和柔润成分，让滋润感停留。",r4k:"理解脸型",r4i:"A:AID 面膜结构",r4p:"考虑脸型与佩戴舒适度的面膜片。",prodFine:"依克多因、神经酰胺NP含量较少。以上为成分的一般特性说明，并不代表本产品的功效。不添加香料并不代表对所有肌肤都无刺激。",c1:"使用中或使用后，如因阳光直射等使用部位出现发红、肿胀、瘙痒等异常症状，请咨询皮肤科医生。",c2:"请避免在有伤口的部位使用。",c3:"如接受过医美项目，请先向主治医生确认是否可以使用及使用时间。",c4:"请存放于儿童接触不到的地方，避免阳光直射。",fullIng:"全成分",fullIngPh:"最终成分表确定后，按包装标示顺序填写。（占位）",fbSub:"告诉我们使用后肌肤的感受。所有问题均为选答，我们不会收集姓名、联系方式或照片。",fq1:"与使用前相比，紧绷感减少了吗？",fq2:"肌肤感觉舒适吗？",fq3:"面膜贴合脸部吗？",fq5:"还想再次使用吗？",yes:"是",mid:"一般",no:"否",fq4:"请选择面膜不贴合的部位",z_forehead:"额头",z_eyes:"眼周",z_nose:"鼻子",z_cheeks:"脸颊",z_mouth:"嘴周",z_chin:"下巴",z_none:"没有不适部位",send:"提交",thanks:"谢谢您。您的反馈将用于改进面膜片和配方。",fbFine:"回答仅作为改善产品体验的意见，不作为功效证明。如不适持续，请停止使用并咨询皮肤科医生。",shopTitle:"进一步了解 A:AID",shopSub:"官方网站和商城将在销售准备完成后开放。",shopSoon:"官方商城即将开业",toCI:"再做一次 Skin Check-In",copy:"复制号码",copied:"已复制",csIntl:"海外顾客也可来电咨询。",biz1:"A-Aid Co., Ltd.（株式会社 A-Aid）",biz2:"代表 권두호 · 首尔特别市江南区狎鸥亭路28街 22-6号 2楼"},
+"zh-Hant":{cauTitle:"適合我的肌膚嗎？",ask4:"我能用嗎？",ask3:"裡面有什麼成分？",ask2:"要敷多久？",ask1:"怎麼使用？",askLead:"從你好奇的問題開始",csLine:"更多問題請來電",closeSub:"對肌膚有任何疑問，隨時回來問我們。A:AID 會傾聽，並幫你找到適合當天肌膚的保養。",f_itch:"發癢",f_oily:"表面出油，裡面卻緊繃",ciStart:"開始肌膚檢測<small class=\"sm\">Start Skin Check-In</small>",toFb:"留下使用感受",heatNeed:"今天請不要急著使用面膜。請先確認是否適合使用，並閱讀下方注意事項。",toCaution:"先查看注意事項",j4h:"取下面膜後的 1 分鐘",j4p:"剩餘精華不要搓揉，用手掌輕壓幫助吸收，再以平時的乳霜收尾，水潤感更持久。",j5h:"冬季室內空氣與肌膚",j5p:"開暖氣的室內濕度會明顯下降。使用加濕器、多喝水、洗臉後立即保濕都會有幫助。",inciNote:"僅為版面示例，請替換為實際成分表與包裝標示。",pkg:"產品標示資訊",kCap:"淨含量",vCap:"25 g × 5 片",kExp:"保存期限",vExp:"見包裝標示 · 開封後立即使用",kLot:"製造批號",vLot:"見包裝袋背面",kMaker:"製造商",vMaker:"C&Tech Corporation",kSeller:"經銷商",vSeller:"A-Aid Co., Ltd.",kOrigin:"產地",vOrigin:"韓國",vocT:"其他使用者這樣回答",v1:"面膜很服貼臉部",v2:"還想再次使用",v3:"眼周不太服貼",vocFine:"僅為版面示例數字。蒐集到真實回答後將替換，僅代表使用意見，不代表功效結果。",won:" 韓元",priceNote:"5 片 1 盒 · 每片 4,000 韓元",csMail:"信箱 hello@aaid.kr · 歡迎醫院供貨諮詢",biz3:"統一編號 000-00-00000 · 通信販賣業申報號 0000-首爾江南-0000",csNote:"平日 10:00–17:00 · 午休 12:30–13:30 · 週末及假日休息",draft:"QR 頁面草案 v3 · 黃色示例需替換為真實資訊",inci:"Water, Glycerin, Methylpropanediol, Caprylic/Capric Triglyceride, Butylene Glycol, Dipropylene Glycol, Dimethicone, 1,2-Hexanediol, Hydroxyacetophenone, Panthenol, Glyceryl Stearate, Cetearyl Olivate, Palmitic Acid, Sorbitan Olivate, Stearic Acid, Polysorbate 20, Hydrogenated Lecithin, Allantoin, Betaine, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Disodium EDTA, Xanthan Gum, Dipotassium Glycyrrhizate, Tocopheryl Acetate, Polysorbate 60, Sorbitan Isostearate, Dimethylsilanol Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Ectoin, Hyaluronic Acid, Potassium Hyaluronate, Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Sodium Hyaluronate Crosspolymer, Ceramide NP, Sodium Hyaluronate Dimethylsilanol, Sodium Acetylated Hyaluronate",heroAsk:"今天，你的肌膚<br>在訴說什麼？",toCare:"直接查看使用方法",q1:"今天肌膚感覺如何？",f_dry:"乾燥緊繃",f_sens:"感覺敏感",f_heat:"感覺發熱",f_dull:"暗沉疲憊",f_fine:"沒有特別不適",next:"下一步",q2:"你覺得肌膚現在需要什麼？",n_moist:"充足的水分",n_calm:"舒適溫和的保養",n_simple:"溫和簡單的保養",n_rest:"稍作休息的時間",n_unsure:"不太確定",back:"上一步",seeNote:"查看今日肌膚筆記",toProduct:"了解 A:AID 面膜",noteFine:"依自我回答提供的一般保養資訊，不能取代診斷或治療。",again:"重新檢測",careTitle:"怎麼使用？",g1h:"洗臉後整理肌膚",g1p:"洗臉後輕輕整理肌膚。",g2h:"打開並敷上",g2p:"展開面膜，對準眼部與嘴部位置，貼合臉部。",g3h:"到建議時間後取下",g3p:"10～20 分鐘後取下，輕拍剩餘精華幫助吸收。",g4:"使用中如有不適，請立即取下並遵循以下注意事項。",tStart:"開始",tPause:"暫停",tResume:"繼續",tReset:"重設",tFine:"可在建議的 10～20 分鐘內選擇。計時期間螢幕保持開啟，結束時手機會震動提醒。",tDone2:"時間到了，請輕輕取下面膜，並輕拍讓剩餘精華吸收。",tDone:"時間到了，請輕輕取下面膜，並告訴我們使用感受。",jSub:"· 等待時閱讀的 1 分鐘小知識",j1h:"肌膚的水分停留在哪裡？",j1p:"肌膚最外層的角質層負責留住水分。乾燥的空氣或頻繁洗臉會讓水分流失，於是感到緊繃。",j2h:"玻尿酸是什麼成分？",j2p:"一種容易與水結合的保濕成分。化妝品中會使用分子大小與形態不同的多種類型。",j3h:"肌膚感覺敏感時的保養",j3p:"與其一次增加新產品，不如減少用品，專注溫和保濕。如持續發紅或發熱，請諮詢皮膚科醫師。",prodTitle:"這款面膜裡有什麼？",sheetAlt:"A:AID 面膜片與包裝袋",pmeta:"25 g × 5 片 · 不添加香料",r1k:"補充水分",r1i:"10 種玻尿酸 · 甘油 · 甜菜鹼",r1p:"幫助鎖住並保持水分的保濕設計。",r2k:"帶來舒適",r2i:"泛醇 · 尿囊素",r2p:"為乾燥粗糙的日子考慮的調理成分組合。",r3k:"呵護肌膚",r3i:"甘油 · 辛酸/癸酸甘油三酯",r3p:"同時含有保濕成分和柔潤成分，讓滋潤感停留。",r4k:"理解臉型",r4i:"A:AID 面膜結構",r4p:"考慮臉型與配戴舒適度的面膜片。",prodFine:"依克多因、神經醯胺NP含量較少。以上為成分的一般特性說明，並不代表本產品的功效。不添加香料並不代表對所有肌膚都無刺激。",c1:"使用中或使用後，如因陽光直射等使用部位出現發紅、腫脹、搔癢等異常症狀，請諮詢皮膚科醫師。",c2:"請避免在有傷口的部位使用。",c3:"如接受過醫美療程，請先向主治醫師確認是否可以使用及使用時間。",c4:"請存放於兒童接觸不到的地方，避免陽光直射。",fullIng:"全成分",fullIngPh:"最終成分表確定後，依包裝標示順序填寫。（暫置）",fbSub:"告訴我們使用後肌膚的感受。所有問題均為選答，我們不會蒐集姓名、聯絡方式或照片。",fq1:"與使用前相比，緊繃感減少了嗎？",fq2:"肌膚感覺舒適嗎？",fq3:"面膜服貼臉部嗎？",fq5:"還想再次使用嗎？",yes:"是",mid:"普通",no:"否",fq4:"請選擇面膜不服貼的部位",z_forehead:"額頭",z_eyes:"眼周",z_nose:"鼻子",z_cheeks:"臉頰",z_mouth:"嘴周",z_chin:"下巴",z_none:"沒有不適部位",send:"送出",thanks:"謝謝您。您的回饋將用於改進面膜片與配方。",fbFine:"回答僅作為改善產品體驗的意見，不作為功效證明。如不適持續，請停止使用並諮詢皮膚科醫師。",shopTitle:"進一步了解 A:AID",shopSub:"官方網站與商城將在銷售準備完成後開放。",shopSoon:"官方商城即將開幕",toCI:"再做一次 Skin Check-In",copy:"複製號碼",copied:"已複製",csIntl:"海外顧客也可來電諮詢。",biz1:"A-Aid Co., Ltd.（株式會社 A-Aid）",biz2:"代表 권두호 · 首爾特別市江南區狎鷗亭路28街 22-6號 2樓"}
+};
+const KO={tDoneFb:"",heatNeed:"오늘은 마스크 사용을 서두르지 마세요. 사용해도 되는지 먼저 확인하고, 아래 주의사항을 읽어 주세요.",toCaution:"사용 전 주의사항 보기",tPause:"일시정지",tResume:"이어서",tDone2:"시간이 다 됐어요. 시트를 부드럽게 떼고, 남은 내용물은 가볍게 두드려 흡수시켜 주세요.",tDone:"시간이 다 됐어요. 시트를 부드럽게 떼고, 사용 후 느낌을 알려 주세요.",copied:"복사했습니다"};
+document.querySelectorAll('[data-k]').forEach(e=>{if(!(e.dataset.k in KO))KO[e.dataset.k]=e.innerHTML});
+document.querySelectorAll('[data-k-alt]').forEach(e=>KO[e.dataset.kAlt]=e.alt);
+
+/* 오늘의 피부 노트: Q1(느낌)로 제목·본문, Q2(필요)로 한 줄 덧붙임. 진단·효능이 아닌 일반 관리 정보만 */
+const NOTE={
+ko:{dry:["Your skin is asking for hydration.","오늘은 피부에 수분을 더해 보세요.","건조하고 당기는 날에는 충분한 보습과 부드러운 관리를 생각해 보세요. 세안 후 너무 오래 두지 말고 바로 보습하는 것이 좋아요."],
+    sens:["Your skin is asking for comfort.","오늘은 관리를 단순하게 해 보세요.","예민하게 느껴지는 날에는 새 제품을 늘리기보다 쓰던 단계를 줄이고 순한 보습에 집중해 보세요. 불편함이 계속되면 전문의와 상담하세요."],
+    heat:["Your skin is asking for a pause.","오늘은 피부를 잠시 쉬게 해 주세요.","열감이 느껴질 때는 뜨거운 물·사우나·자극적인 관리를 피하고 상태를 지켜봐 주세요. 붉어짐이나 열감이 계속되거나 시술 직후라면 먼저 의료진과 상의하세요."],
+    dull:["Your skin is asking for rest.","오늘은 피부에 쉬는 시간을 주세요.","푸석하고 지쳐 보이는 날에는 충분한 수면과 보습으로 하루를 마무리해 보세요."],
+    oily:["Your skin is asking for balance.","오늘은 가볍게 수분을 채워 보세요.","겉은 번들거려도 속은 당길 수 있어요. 세안 후 바로 가벼운 보습을 하고, 무거운 제품은 조금 덜어 보세요."],
+    itch:["Your skin is asking for a pause.","오늘은 자극을 줄여 주세요.","가려울 때는 긁지 말고, 뜨거운 물과 새 제품 사용을 피해 주세요. 가려움이 며칠 계속되거나 붉어짐·진물이 생기면 피부과 진료를 받아 보세요."],
+    fine:["Your skin is feeling balanced.","지금의 루틴을 편하게 이어가세요.","특별한 불편이 없는 날에도 꾸준한 보습이 피부를 편안하게 지켜 줍니다."]},
+en:{dry:["Your skin is asking for hydration.","Add moisture to your skin today.","On dry, tight days, think about plenty of moisture and gentle care. Moisturize right after cleansing rather than waiting."],
+    sens:["Your skin is asking for comfort.","Keep your routine simple today.","When skin feels sensitive, cut back on steps instead of adding new products, and focus on gentle moisture. If discomfort continues, see a dermatologist."],
+    heat:["Your skin is asking for a pause.","Let your skin rest today.","When skin feels warm, avoid hot water, saunas and harsh treatments, and watch how it goes. If redness or warmth continues, or you've just had a procedure, check with your clinician first."],
+    dull:["Your skin is asking for rest.","Give your skin some downtime today.","On dull, tired-looking days, end the day with good sleep and moisture."],
+    oily:["Your skin is asking for balance.","Add light moisture today.","Skin can look shiny on the surface yet feel tight underneath. Moisturize lightly right after cleansing and go easy on heavy products."],
+    itch:["Your skin is asking for a pause.","Cut down on irritation today.","Try not to scratch, and avoid hot water and new products. If itching lasts several days, or redness or oozing appears, see a dermatologist."],
+    fine:["Your skin is feeling balanced.","Keep your current routine going.","Even on comfortable days, steady moisture helps keep skin feeling at ease."]},
+"zh-Hans":{dry:["Your skin is asking for hydration.","今天为肌肤补充水分吧。","干燥紧绷的日子，可以考虑充足保湿与温和护理。洁面后不要等太久，及时保湿更好。"],
+    sens:["Your skin is asking for comfort.","今天让护肤简单一些。","感觉敏感时，与其增加新产品，不如减少步骤，专注温和保湿。如不适持续，请咨询皮肤科医生。"],
+    heat:["Your skin is asking for a pause.","今天让肌肤休息一下。","感觉发热时，请避免热水、桑拿和刺激性护理，并观察状态。如持续发红发热或刚做完医美项目，请先咨询医生。"],
+    dull:["Your skin is asking for rest.","今天给肌肤一些休息时间。","暗沉疲惫的日子，用充足睡眠和保湿来结束这一天吧。"],
+    oily:["Your skin is asking for balance.","今天轻轻补充水分吧。","表面出油，里面也可能紧绷。洁面后立即做轻薄保湿，厚重的产品可以减量。"],
+    itch:["Your skin is asking for a pause.","今天减少刺激吧。","发痒时请不要抓挠，避免热水和新产品。如瘙痒持续数天，或出现发红、渗液，请到皮肤科就诊。"],
+    fine:["Your skin is feeling balanced.","轻松延续现在的护肤习惯吧。","即使没有不适，持续保湿也能让肌肤保持舒适。"]},
+"zh-Hant":{dry:["Your skin is asking for hydration.","今天為肌膚補充水分吧。","乾燥緊繃的日子，可以考慮充足保濕與溫和保養。洗臉後不要等太久，及時保濕更好。"],
+    sens:["Your skin is asking for comfort.","今天讓保養簡單一些。","感覺敏感時，與其增加新產品，不如減少步驟，專注溫和保濕。如不適持續，請諮詢皮膚科醫師。"],
+    heat:["Your skin is asking for a pause.","今天讓肌膚休息一下。","感覺發熱時，請避免熱水、三溫暖與刺激性保養，並觀察狀態。如持續發紅發熱或剛做完醫美療程，請先諮詢醫師。"],
+    dull:["Your skin is asking for rest.","今天給肌膚一些休息時間。","暗沉疲憊的日子，用充足睡眠與保濕結束這一天吧。"],
+    oily:["Your skin is asking for balance.","今天輕輕補充水分吧。","表面出油，裡面也可能緊繃。洗臉後立即做輕薄保濕，厚重的產品可以減量。"],
+    itch:["Your skin is asking for a pause.","今天減少刺激吧。","發癢時請不要抓，避免熱水與新產品。如搔癢持續數天，或出現發紅、滲液，請到皮膚科就診。"],
+    fine:["Your skin is feeling balanced.","輕鬆延續現在的保養習慣吧。","即使沒有不適，持續保濕也能讓肌膚保持舒適。"]}
+};
+const NEED={
+ko:{moist:"수분이 필요하다고 느끼셨네요. 10~20분 마스크 시간으로 보습을 더해 보세요.",calm:"편안한 관리를 원하셨네요. 자극이 적은 단계만 남기고 천천히 관리해 보세요.",simple:"간단한 관리를 원하셨네요. 세안, 보습 두 단계만으로도 충분한 날이 있어요.",rest:"쉬어 가는 시간을 원하셨네요. 마스크를 붙인 동안 아래 타이머와 함께 잠시 쉬어 보세요.",unsure:"잘 모르겠다면, 오늘은 기본 보습부터 시작해 보세요."},
+en:{moist:"You felt your skin needs moisture. Add some with a 10–20 minute mask moment.",calm:"You wanted comforting care. Keep only the gentlest steps and take it slow.",simple:"You wanted something simple. Some days, cleansing and moisturizing are enough.",rest:"You wanted a moment to rest. Relax with the timer below while the mask is on.",unsure:"Not sure? Start with basic moisture today."},
+"zh-Hans":{moist:"你觉得肌肤需要水分。用 10～20 分钟的面膜时间来补水吧。",calm:"你想要舒缓的护理。只保留温和的步骤，慢慢来。",simple:"你想要简单的护理。有些日子，洁面加保湿就足够了。",rest:"你想要休息片刻。敷面膜时，跟着下方计时器放松一下吧。",unsure:"不确定的话，今天就从基础保湿开始吧。"},
+"zh-Hant":{moist:"你覺得肌膚需要水分。用 10～20 分鐘的面膜時間來補水吧。",calm:"你想要舒緩的保養。只保留溫和的步驟，慢慢來。",simple:"你想要簡單的保養。有些日子，洗臉加保濕就足夠了。",rest:"你想要休息片刻。敷面膜時，跟著下方計時器放鬆一下吧。",unsure:"不確定的話，今天就從基礎保濕開始吧。"}
+};
+
+let cur='ko';
+const t=k=>(cur==='ko'?KO:T[cur])[k]??KO[k];
+function setLang(l){
+  cur=(l==='ko'||T[l])?l:'ko';
+  document.documentElement.lang=cur;
+  document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=t(e.dataset.k));
+  document.querySelectorAll('[data-k-alt]').forEach(e=>e.alt=t(e.dataset.kAlt));
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===cur));
+  if(!document.getElementById('step3').hidden)renderNote();
+  syncTimerLabel();
+  try{localStorage.setItem('aaid-lang',cur)}catch(e){}
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+/* 측정 자리: 기획서의 QR 유입·Check-In 시작/완료·사용법 조회·피드백 제출. 실제 운영 시 분석 도구로 연결 */
+const track=(ev,d)=>{try{console.log('[A:AID]',ev,d||'')}catch(e){}};
+track('qr_landing_view');
+
+/* ===== Skin Check-In ===== */
+const $=id=>document.getElementById(id);
+const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+function show(n){['step1','step2','step3'].forEach((s,i)=>$(s).hidden=(i+1!==n));}
+document.querySelectorAll('input[name="feel"]').forEach(i=>i.addEventListener('change',()=>$('next1').disabled=false));
+document.querySelectorAll('input[name="need"]').forEach(i=>i.addEventListener('change',()=>$('next2').disabled=false));
+$('startCI').addEventListener('click',()=>track('checkin_start'));
+$('next1').addEventListener('click',()=>{show(2);$('checkin').scrollIntoView({block:'start'})});
+$('back2').addEventListener('click',()=>show(1));
+function renderNote(){
+  const f=val('feel')||'fine',n=val('need')||'unsure',x=NOTE[cur][f];
+  $('noteEn').textContent=x[0];$('noteH').textContent=x[1];$('noteP').textContent=x[2];const hot=f==='heat'||f==='itch';$('noteNeed').textContent=hot?t('heatNeed'):NEED[cur][n];const cta=$('noteCta');cta.href=hot?'#caution':'#product';cta.dataset.k=hot?'toCaution':'toProduct';cta.innerHTML=t(cta.dataset.k);
+}
+$('next2').addEventListener('click',()=>{renderNote();show(3);$('checkin').scrollIntoView({block:'start'});track('checkin_complete',{feel:val('feel'),need:val('need')})});
+$('again').addEventListener('click',()=>{document.querySelectorAll('#checkin input').forEach(i=>i.checked=false);$('next1').disabled=true;$('next2').disabled=true;show(1)});
+document.querySelectorAll('a[href="#care"]').forEach(a=>a.addEventListener('click',()=>track('care_guide_view')));
+
+/* ===== Skin Moment 타이머 ===== */
+let total=15*60,left=total,tick=null,ends=0;
+const C=565.5;
+function draw(){const m=Math.floor(left/60),s=left%60;$('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('arc').style.strokeDashoffset=String(C*(1-left/total));}
+function syncTimerLabel(){$('tStart').textContent=tick?t('tPause'):(left<total&&left>0?t('tResume'):t('tStart'));}
+let wl=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+function letSleep(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(tick&&document.visibilityState==='visible')keepAwake()});
+function stop(){clearInterval(tick);tick=null;letSleep();syncTimerLabel();}
+$('tStart').addEventListener('click',()=>{
+  if(tick){stop();return}
+  if(left<=0)left=total;
+  ends=Date.now()+left*1000;
+  tick=setInterval(()=>{left=Math.max(0,Math.round((ends-Date.now())/1000));draw();if(left===0){stop();$('clock').textContent='00:00';$('tStart').textContent=t('tStart');document.querySelector('.moment .fine').textContent=t(FORM.url?'tDone':'tDone2');$('toFb').hidden=false;try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}},250);
+  keepAwake();syncTimerLabel();track('timer_start',{min:total/60});
+});
+$('tReset').addEventListener('click',()=>{stop();$('toFb').hidden=true;left=total;draw();syncTimerLabel();document.querySelector('.moment .fine').innerHTML=t('tFine')});
+document.querySelectorAll('.mins button').forEach(b=>b.addEventListener('click',()=>{
+  stop();total=+b.dataset.min*60;left=total;draw();syncTimerLabel();
+  document.querySelectorAll('.mins button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
+draw();
+
+/* ===== 구글 폼 연결 =====
+   1) 구글 폼에 단답형 질문 7개를 만든다: feel, need, comfort, fit, again, zones, lang
+   2) 폼 ⋮ → '미리 채워진 링크 가져오기'로 각 질문의 entry 번호를 확인해 아래에 넣는다
+   3) url 은 https://docs.google.com/forms/d/e/<폼ID>/formResponse 형태 */
+const FORM={url:'',entry:{feel:'',need:'',comfort:'',fit:'',again:'',zones:'',lang:''}};
+function sendToForm(d){
+  if(!FORM.url)return;
+  const b=new URLSearchParams();
+  for(const k in FORM.entry){if(FORM.entry[k])b.append(FORM.entry[k],Array.isArray(d[k])?d[k].join(','):(d[k]||''))}
+  try{fetch(FORM.url,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}catch(e){}
+}
+
+/* ===== 사용 후 평가 ===== */
+/* 구글 폼 연결 전에는 평가 섹션과 이동 버튼을 숨긴다 */
+if(!FORM.url){$('feedback').hidden=true;$('toFb').classList.add('off');}
+function paintFace(){
+  const on=[...document.querySelectorAll('input[name="zone"]:checked')].map(i=>i.value);
+  document.querySelectorAll('.face .z').forEach(z=>z.classList.toggle('on',on.includes(z.dataset.z)));
+}
+document.querySelectorAll('input[name="zone"]').forEach(i=>i.addEventListener('change',()=>{
+  if(i.value==='none'&&i.checked)document.querySelectorAll('input[name="zone"]').forEach(x=>{if(x!==i)x.checked=false});
+  if(i.value!=='none'&&i.checked)$('z0').checked=false;
+  paintFace();
+}));
+$('fbForm').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const data={comfort:val('a2')||'',fit:val('a3')||'',again:val('a5')||'',zones:[...document.querySelectorAll('input[name="zone"]:checked')].map(i=>i.value)};
+  track('feedback_submit',data);
+  sendToForm(Object.assign({feel:val('feel')||'',need:val('need')||'',lang:cur},data));
+  $('thanks').hidden=false;$('fbSend').hidden=true;
+});
+
+/* ===== 문의·구매 ===== */
+
+/* ===== 물결선(기획서 첫 화면의 실버 라인) ===== */
+(function(){const s=$('waves');let h='';for(let k=0;k<9;k++){let d='';for(let x=0;x<=520;x+=8){const y=60+Math.sin(x/70+k*.45)*(18+k*2)+Math.sin(x/31+k)*4+(k-4)*3;d+=(x?'L':'M')+x+' '+y.toFixed(1)}h+=`<path d="${d}" fill="none" stroke="#DCE2EA" stroke-width=".7" opacity="${(.25+k*.06).toFixed(2)}"/>`}s.innerHTML=h})();
+
+/* 스크롤 등장 효과 */
+(function(){const els=document.querySelectorAll('.sec .label,.sec .h2,.guide li,.moment,.journal,.role,.pname,.cl,.fq fieldset,.fit,.closing');
+if(!('IntersectionObserver' in window)){return}
+els.forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e));})();
+
+/* 첫 언어: 저장된 선택 → 휴대폰 언어 */
+let start='';try{start=localStorage.getItem('aaid-lang')||''}catch(e){}
+if(!start){const n=(navigator.language||'ko').toLowerCase();start=n.startsWith('ko')?'ko':/^zh-(tw|hk|mo|hant)/.test(n)?'zh-Hant':n.startsWith('zh')?'zh-Hans':'en'}
+setLang(start);
+</script>
