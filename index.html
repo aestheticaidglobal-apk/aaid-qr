@@ -291,7 +291,7 @@ html,body{margin:0;background:#edf3fa}#aaid-qr-studio{display:block;padding:0;ma
     <p class="qprivacy" data-t="final"></p>
    </div>
    <div class="qfoot">
-    <a id="qshop" href="https://aaid.kr/product/detail.html?product_no=52#aaid-buy" class="qmain"><span data-t="now"></span><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></a>
+    <a id="qshop" href="https://aaid.kr/product/detail.html?product_no=52#aaid-buy" class="qmain" target="_blank" rel="noopener"><span data-t="now"></span><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></a>
     <button data-to="0" class="qlink"><span data-t="restart"></span></button>
    </div>
  </div>
@@ -428,9 +428,11 @@ function shop(){
  say('#qmoney',money(cost));say('#qfee',ship?money(ship):tr('free'));
  say('#qeach',state.lang==='en'?each+' '+tr('per'):tr('per')+' '+each);
  say('#qtotal',money(cost+ship));
- const link=new URL('https://aaid.kr/product/detail.html?product_no=52&utm_source=package_qr&utm_medium=qr&utm_campaign=mask_reorder#aaid-buy');
+ const link=new URL('https://aaid.kr/product/detail.html?product_no=52&utm_source=package_qr&utm_medium=qr&utm_campaign=mask_reorder&aa_v=15#aaid-buy');
  link.searchParams.set('aa_pack',amount);link.searchParams.set('aa_lang',state.lang);
  one('#qshop').href=link.href;
+ const notice={ko:'새 창',en:'opens in a new tab','zh-Hans':'新窗口','zh-Hant':'新視窗'};
+ one('#qshop').setAttribute('aria-label',tr('now')+' ('+notice[state.lang]+')');
 }
 function feelings(){
  for(const k in chosen)press(k,chosen[k]);
