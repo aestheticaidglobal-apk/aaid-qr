@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f68"><title>A:AID | Listen to your skin · 마스크 사용법과 타이머</title><meta name="description" content="마스크 사용법과 밀착 가이드, 10~20분 타이머, 사용 전후 기록과 공식몰 재구매까지.">
+<script>if(/^#(ingredients|q[0-9]+)$/.test(location.hash))location.replace("skin-notes.html"+location.search+location.hash)</script>
+<style>
+#aqr-stage{container:qrwrap / inline-size}
+#aaid-qr-studio{color-scheme:light;--qi:light-dark(#0b2245,#ecf4ff);--qm:light-dark(#50617a,#b4c6df);--qr:light-dark(#d8e1ed,#314665);--qac:light-dark(#164897,#a4cbff);--qs:light-dark(#fff,#101f34);--qf:light-dark(#eff5ff,#1a3356);--qbtn:#124592;--qpad:22px;--qfont:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Microsoft YaHei",Arial,sans-serif;--qlatin:"Helvetica Neue",Arial,sans-serif;display:grid;grid-template-columns:minmax(195px,252px) minmax(0,392px);justify-content:center;align-items:start;gap:clamp(18px,5cqw,50px);padding:20px clamp(8px,3cqw,28px);font:400 14px/1.62 var(--qfont);letter-spacing:-.034em;word-break:keep-all;overflow-wrap:anywhere;text-align:left;color:var(--qi)}
+#aaid-qr-studio *{box-sizing:border-box}
+#aaid-qr-studio :is(button,select,textarea){font:inherit;letter-spacing:inherit;color:inherit;margin:0;border-radius:0;box-shadow:none}
+#aaid-qr-studio button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:none;padding:0;background:transparent;text-align:center;line-height:1.4;min-height:44px;touch-action:manipulation}
+#aaid-qr-studio button:hover{color:var(--qac)}
+#aaid-qr-studio button:active{opacity:.78}
+#aaid-qr-studio [hidden]{display:none!important}
+#aaid-qr-studio :is(h1,h2,h3,p,ol,ul,figure){padding:0;margin:0;font-family:inherit;color:inherit}
+#aaid-qr-studio :is(h1,h2){font-size:24px;font-weight:600;letter-spacing:-.06em;line-height:1.36}
+#aaid-qr-studio :is(h1,h2):lang(en){font-size:22px;letter-spacing:-.036em}
+#aaid-qr-studio h3{font-size:15px;letter-spacing:-.04em;font-weight:550;line-height:1.5}
+#aaid-qr-studio img,#aaid-qr-studio svg{display:block}
+#aaid-qr-studio .qic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#aaid-qr-studio .qphone{container:qscreen / inline-size;position:relative;isolation:isolate;overflow:hidden;background:var(--qs);color:var(--qi);border:1px solid var(--qr);border-radius:20px;box-shadow:0 15px 38px #142f5212,0 1px 6px #142f5208;min-width:0}
+#aaid-qr-studio .qphone:lang(en){word-break:normal;letter-spacing:0}
+#aaid-qr-studio .qphone:lang(zh){word-break:normal}
+#aaid-qr-studio .qhead,#aaid-qr-studio .qtools,#aaid-qr-studio .qtools label,#aaid-qr-studio .qnav{display:flex;align-items:center}
+#aaid-qr-studio .qhead{justify-content:space-between;padding:5px 11px 3px var(--qpad);color:var(--qi)}
+#aaid-qr-studio #qlogo{width:86px}
+#aaid-qr-studio .qtools label{position:relative;gap:6px;min-height:44px;padding:0 6px}
+#aaid-qr-studio .qtools label select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+#aaid-qr-studio .qtools label:focus-within{outline:2px solid var(--qac)}
+#aaid-qr-studio .qtools label .qic:last-of-type{width:13px}
+#aaid-qr-studio #qshort{font:600 12px var(--qlatin);letter-spacing:.03em}
+#aaid-qr-studio .qtools button{width:44px}
+#aaid-qr-studio .qtools button .qic{width:22px;height:22px}
+#aaid-qr-studio .qnav{justify-content:space-between;padding:0 11px;border-bottom:1px solid var(--qr)}
+#aaid-qr-studio .qnav button{font-size:13px;flex:1;color:var(--qm);position:relative;white-space:nowrap}
+#aaid-qr-studio .qnav [aria-current=step]{color:var(--qac);font-weight:650}
+#aaid-qr-studio .qnav [aria-current=step]:after{position:absolute;content:'';inset:auto 8px -1px;height:2px;background:currentColor}
+#aaid-qr-studio .qey{font:600 10px/1.4 var(--qlatin);letter-spacing:.16em;text-transform:uppercase;color:var(--qac)}
+#aaid-qr-studio .qview{display:flex;flex-direction:column;min-height:527px;animation:qrfadein .2s ease-out}
+#aaid-qr-studio .qcover,#aaid-qr-studio .qproduct{isolation:isolate;position:relative;background:linear-gradient(110deg,#fffefa,#f7ede1);overflow:hidden;color:#0b2346;display:flex;align-items:center;min-height:clamp(185px,56cqw,225px);padding:18px var(--qpad)}
+#aaid-qr-studio .qcover img,#aaid-qr-studio .qproduct img{position:absolute;right:0;top:0;width:61%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 27%);z-index:-1;object-position:52% 30%}
+#aaid-qr-studio .qcovertext{max-width:49%;padding-top:8px}
+#aaid-qr-studio .qcover .qey,#aaid-qr-studio .qproduct .qey{color:#154795}
+#aaid-qr-studio .qcover h1{font-size:clamp(20px,6.12cqw,24px);letter-spacing:-.058em;margin:11px 0 6px}
+#aaid-qr-studio .qcover h1:lang(en){font-size:clamp(18px,5.5cqw,22px)}
+#aaid-qr-studio .qfit{font-size:13px;font-weight:550;gap:4px;color:#11448e}
+#aaid-qr-studio .qfit .qic{width:16px}
+#aaid-qr-studio .qsteps{list-style:none;padding:10px var(--qpad) 12px}
+#aaid-qr-studio .qsteps li{display:flex;align-items:baseline;gap:14px;padding:11px 0;line-height:1.56}
+#aaid-qr-studio .qsteps li+li{border-top:1px solid var(--qr)}
+#aaid-qr-studio .qsteps b{flex:none;white-space:nowrap;font:600 12px var(--qlatin);color:var(--qac);letter-spacing:.055em}
+#aaid-qr-studio .qfoot{padding:0 var(--qpad) 9px;margin-top:auto}
+#aaid-qr-studio .qmain{width:100%;display:flex;justify-content:space-between;min-height:52px;background:var(--qbtn);color:white;padding:10px 19px;border-radius:4px;font-weight:550;font-size:15px}
+#aaid-qr-studio .qmain:hover{background:#0b316d;color:white}
+#aaid-qr-studio .qmain .qic{width:22px;height:22px}
+#aaid-qr-studio .qmain:disabled{background:var(--qf);color:var(--qm)}
+#aaid-qr-studio .qlink{width:100%;display:flex;font-weight:500;color:var(--qm);font-size:13px;margin-top:3px;padding:5px 0}
+#aaid-qr-studio .qlink:hover{text-decoration:underline;text-underline-offset:3px}
+#aaid-qr-studio .qdetails{margin-inline:var(--qpad);border-top:1px solid var(--qr);font-size:13px;color:var(--qm)}
+#aaid-qr-studio .qdetails summary{min-height:45px;display:flex;align-items:center;gap:6px;list-style:none}
+#aaid-qr-studio .qdetails summary::-webkit-details-marker{display:none}
+#aaid-qr-studio .qdetails ul{padding:3px 5px 20px 15px}
+#aaid-qr-studio .qdetails li{margin:6px 0}
+#aaid-qr-studio .qdetails .qic{margin-left:auto;width:16px}
+#aaid-qr-studio .qdetails[open] .qic{transform:rotate(45deg)}
+#aaid-qr-studio .qfittop{display:flex;align-items:center;justify-content:space-between;padding:2px 10px 2px var(--qpad)}
+#aaid-qr-studio .qfittop button{width:44px}
+#aaid-qr-studio .qblue{aspect-ratio:1.4;position:relative;background-color:#08254f;background-image:linear-gradient(#aad5ff10 1px,transparent 1px),linear-gradient(90deg,#aad5ff10 1px,transparent 1px);background-size:8.33% 11.11%}
+#aaid-qr-studio #aa15-net{position:absolute;inset:0;width:100%;height:100%}
+#aaid-qr-studio .qspot{position:absolute;translate:-50% -50%;width:44px;color:#cbe8ff}
+#aaid-qr-studio .qspot>span{position:absolute;font:500 11px var(--qfont);display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;gap:4px}
+#aaid-qr-studio .qnose>span{left:calc(50% - 42.5cqw);top:calc(50% - 13cqw - 22px)}
+#aaid-qr-studio .qjaw>span{right:calc(50% - 44cqw);top:calc(50% - 3cqw - 22px)}
+#aaid-qr-studio .qspot[aria-pressed=true],#aaid-qr-studio .qspot:hover{color:#fff}
+#aaid-qr-studio .qspot[aria-pressed=true] span span{border-bottom:1px solid}
+#aaid-qr-studio .qfitinfo{padding:15px var(--qpad) 20px}
+#aaid-qr-studio #qtip{font-size:13px;line-height:1.68;margin-top:12px}
+#aaid-qr-studio .qbody{padding:23px var(--qpad);line-height:1.72}
+#aaid-qr-studio .qbeforepic{position:relative;isolation:isolate;padding:26px var(--qpad);min-height:172px;color:#fff;background:#062758}
+#aaid-qr-studio #qwater{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-1;mask-image:linear-gradient(161deg,transparent 8%,#0003 40%,#000 95%)}
+#aaid-qr-studio .qbeforepic .qey,#aaid-qr-studio .qdialbox .qey{color:#b5dcff}
+#aaid-qr-studio .qbeforepic h2,#aaid-qr-studio .qbody h2{margin-top:10px}
+#aaid-qr-studio .qchoices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}
+#aaid-qr-studio .qchoices button,#aaid-qr-studio .qpair button{border:1px solid var(--qr);min-height:47px;border-radius:4px;line-height:1.28;padding:7px 5px;font-size:14px}
+#aaid-qr-studio .qchoices button[aria-pressed=true],#aaid-qr-studio .qpair button[aria-pressed=true]{border-color:var(--qac);color:var(--qac);background:var(--qf);font-weight:600}
+#aaid-qr-studio .qchoices .qic{display:none;width:15px}
+#aaid-qr-studio .qchoices [aria-pressed=true] .qic{display:block}
+#aaid-qr-studio .qprivacy{color:var(--qm);font-size:12px}
+#aaid-qr-studio .qpair,#aaid-qr-studio .qextra{display:flex;gap:8px}
+#aaid-qr-studio .qpair button,#aaid-qr-studio .qextra button{flex:1}
+#aaid-qr-studio .qdialbox{isolation:isolate;position:relative;display:flex;flex-direction:column;align-items:center;padding:26px 16px 23px;text-align:center;background:#062653;color:white}
+#aaid-qr-studio #qbg{position:absolute;z-index:-1;inset:auto 0 0;width:100%;height:70%;mask-image:linear-gradient(transparent,#000 85%);opacity:.34;object-fit:cover}
+#aaid-qr-studio .qdialbox h2{font-size:21px;margin:10px 0 14px}
+#aaid-qr-studio .qdial{width:66%;max-width:225px;aspect-ratio:1;display:grid;place-items:center;position:relative}
+#aaid-qr-studio .qdial svg{width:100%;position:absolute;inset:0}
+#aaid-qr-studio .qdial span{display:block}
+#aaid-qr-studio #qdigit{font:300 clamp(39px,12cqw,48px)/1.28 var(--qlatin);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#aaid-qr-studio #qtunit{color:#abd9ff;font-size:13px}
+#aaid-qr-studio #qtimeinfo{font-size:13px;color:#e4efff;margin-top:13px;min-height:21px}
+#aaid-qr-studio .qtimebuttons{padding-top:19px}
+#aaid-qr-studio #qmins{margin-bottom:14px}
+#aaid-qr-studio #qmini{background:var(--qf);color:var(--qac);display:flex;width:100%;font-size:13px;font-weight:550}
+#aaid-qr-studio #qmini b{font:500 14px var(--qlatin);font-variant-numeric:tabular-nums}
+#aaid-qr-studio #qmini svg{width:16px}
+#aaid-qr-studio #qprevious{margin-top:5px;color:var(--qm);font-size:13px}
+#aaid-qr-studio .qreview .qchoices{margin:16px 0 22px}
+#aaid-qr-studio .qreview .qchoices button{min-height:44px}
+#aaid-qr-studio .qmoods{display:flex;justify-content:space-between;gap:3px;margin-top:9px}
+#aaid-qr-studio .qmoods button{width:46px;height:46px;color:var(--qm);border-radius:50%}
+#aaid-qr-studio .qface{width:35px;height:35px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round}
+#aaid-qr-studio .qmoods button[aria-pressed=true],#aaid-qr-studio .qmoods button:hover{color:var(--qac);background:var(--qf)}
+#aaid-qr-studio .qmoods [aria-pressed=true] .qface{fill:var(--qbtn);stroke:white;stroke-width:1.95}
+#aaid-qr-studio #qlabels{display:flex;justify-content:space-between;align-items:start;font-size:11px;color:var(--qm);line-height:1.35;gap:6px;margin:4px 0 16px}
+#aaid-qr-studio #qlabels b{color:var(--qac);font-weight:600;text-align:center}
+#aaid-qr-studio #qnote{margin:0;color:var(--qi);font-weight:500}
+#aaid-qr-studio #qnote small{color:var(--qm);font-size:11px}
+#aaid-qr-studio textarea{display:block;border:1px solid var(--qr);resize:vertical;background:var(--qs);width:100%;padding:9px 12px;font-size:16px;margin-bottom:10px;font-weight:400}
+#aaid-qr-studio .qresult .qcompare{display:grid;grid-template-columns:1fr 21px 1fr;background:var(--qf);align-items:center;text-align:center;color:var(--qm);border-radius:4px;padding:24px 5px;font-size:13px;margin:24px 0 8px}
+#aaid-qr-studio .qcompare strong{display:block;color:var(--qi);font-size:17px;margin-top:5px}
+#aaid-qr-studio .qcompare div:last-child strong{color:var(--qac)}
+#aaid-qr-studio .qread{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0}
+#aaid-qr-studio #qwritten{white-space:pre-wrap;margin:5px 0 15px;border-left:2px solid var(--qr);padding-left:12px}
+#aaid-qr-studio #qhelp,#aaid-qr-studio #qorder{background:var(--qf);color:var(--qi);font-size:13px;line-height:1.55;padding:14px;margin-top:16px}
+#aaid-qr-studio #qhelp strong{display:block;font-size:16px;margin-top:8px}
+#aaid-qr-studio .qproduct{background:linear-gradient(115deg,#f7fafc,#e0ebfc);min-height:190px}
+#aaid-qr-studio .qproduct img{width:47%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+#aaid-qr-studio .qproduct>div{max-width:55%}
+#aaid-qr-studio .qproduct h2{font-size:21px;margin:11px 0 7px}
+#aaid-qr-studio .qproduct p{font-size:13px;line-height:1.42}
+#aaid-qr-studio .qproduct small{display:block;margin-top:8px;font:500 11px var(--qlatin);letter-spacing:.04em}
+#aaid-qr-studio .qbuybody{padding-bottom:12px}
+#aaid-qr-studio .qbuybody label{display:block;font-size:13px;margin-bottom:6px}
+#aaid-qr-studio #qopt{display:block;width:100%;background:var(--qs);border:1px solid var(--qr);font-size:16px;padding:0 10px;height:46px}
+#aaid-qr-studio .qprices{display:flex;align-items:baseline;gap:14px;margin:12px 0 0}
+#aaid-qr-studio #qmoney{font-weight:600;font-size:23px}
+#aaid-qr-studio #qeach{font-size:13px;color:var(--qm)}
+#aaid-qr-studio .qbuybody .qread{padding:5px 0;color:var(--qm);font-size:13px}
+#aaid-qr-studio .qbuybody .qread+.qread{border-top:1px solid var(--qr);padding-top:9px;margin-top:6px;color:var(--qi);font-size:14px}
+#aaid-qr-studio #qtotal{font-size:18px;color:var(--qac)}
+#aaid-qr-studio #qorder p{margin-top:5px}
+@keyframes qrfadein{from{opacity:.7}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#aaid-qr-studio .qview{animation:none}}
+@container qrwrap (max-width:583px){
+ #aaid-qr-studio{grid-template-columns:minmax(0,396px);padding:9px 0 16px;gap:22px}
+ #aaid-qr-studio .qcard{grid-row:2;max-width:225px;justify-self:center}
+ #aaid-qr-studio .qphone{grid-row:1}
+}
+@container qscreen (max-width:343px){
+ #aaid-qr-studio .qphone>*{--qpad:16px}
+ #aaid-qr-studio .qchoices button{font-size:13px;gap:3px}
+ #aaid-qr-studio .qnav button{font-size:12px}
+ #aaid-qr-studio .qnav{padding:0 5px}
+ #aaid-qr-studio .qnav button:lang(en){font-size:11px}
+ #aaid-qr-studio .qcover h1{font-size:19px}
+ #aaid-qr-studio .qproduct h2{font-size:18px}
+ #aaid-qr-studio .qey{font-size:9.5px;letter-spacing:.1em}
+ #aaid-qr-studio .qdialbox h2{font-size:19px}
+}
+#aaid-qr-studio #qmins button{gap:0}
+#aaid-qr-studio #qmins button:lang(en){gap:4px}
+
+html,body{margin:0;background:#edf3fa}#aaid-qr-studio{display:block;padding:0;max-width:510px;margin:auto;letter-spacing:-.025em}
+#aaid-qr-studio .qphone{border:0;border-radius:0;min-height:100svh}
+#aaid-qr-studio .qphone button, #aaid-qr-studio summary, #aaid-qr-studio select{cursor:pointer}
+#aaid-qr-studio .qphone a{color:var(--qac);text-underline-offset:4px}
+#aaid-qr-studio .qphone a.qmain{color:#fff;text-decoration:none}
+#aaid-qr-studio .qtag{font:italic 14px Georgia,serif;color:#334f82;letter-spacing:-.01em}
+#aaid-qr-studio .qmore{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:center;padding:8px 12px 18px;border-top:1px solid var(--qr)}
+#aaid-qr-studio .qmore a{display:flex;align-items:center;min-height:44px;font-size:13px;text-decoration:none}
+#aaid-qr-studio .qfoot .qprivacy{margin-bottom:14px}
+#aaid-qr-studio #qsend{font-weight:600;font-size:14px;justify-content:flex-start;align-items:center;margin-top:11px}
+#aaid-qr-studio .qcover img{object-position:50% 26%}
+#aaid-qr-studio .qcover{min-height:clamp(185px,56cqw,270px)}
+#aaid-qr-studio .qsteps li{font-size:15px}
+#aaid-qr-studio .qextras{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:350px){#aaid-qr-studio .qtag{font-size:12px}#aaid-qr-studio #qlogo{width:66px}#aaid-qr-studio .qtools button{width:39px}}
+@media(min-width:600px){#aaid-qr-studio{padding:22px 0}#aaid-qr-studio .qphone{min-height:0;border-radius:16px}}
+</style>
+</head><body>
+<div id="aqr-stage">
+<div class="qrwrap" id="aaid-qr-studio" lang="ko" aria-label="A:AID QR 마스크 가이드">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="qic-arrow" viewBox="0 0 24 24"><path d="M1 12h21m-7-7 7 7-7 7"/></symbol>
+ <symbol id="qic-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="qic-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="qic-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="qic-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></symbol>
+ <symbol id="qic-pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="3"/></symbol>
+ <symbol id="qic-plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+ <symbol id="qic-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="qic-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.25" ry="10"/><path d="M2 12h20"/></symbol>
+ <symbol id="qic-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.25" r="8.5"/><path d="M9 1.6h6M12 2v2m6.2 3 2.1-2.1M12 8v5.25l3.5 2"/></symbol>
+ <symbol id="qic-bag" viewBox="0 0 24 24"><path d="M4 7h16l1.5 14h-19zM8.5 9.5V5a3.5 3.5 0 0 1 7 0v4.5"/></symbol>
+</defs></svg>
+
+<main class="qphone" aria-label="A:AID Mask Guide">
+ <header class="qhead">
+  <button data-to="0" aria-label="A:AID"><img id="qlogo" src="img/aaid-logo.png" alt="A:AID"></button>
+  <i class="qtag">Listen to your skin.</i><div class="qtools"><label><svg aria-hidden="true" class="qic "><use href="#qic-world"/></svg><b id="qshort">KO</b><svg aria-hidden="true" class="qic "><use href="#qic-down"/></svg><select class="" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option></select></label>
+  <button data-to="4" data-aria="shop"><svg aria-hidden="true" class="qic "><use href="#qic-bag"/></svg></button></div>
+ </header>
+ <nav class="qnav" aria-label="Mask guide"><button data-to="0" class=""><span data-t="guide"></span></button><button data-to="1" class=""><span data-t="before"></span></button><button data-to="2" class=""><span data-t="clock"></span></button><button data-to="3" class=""><span data-t="after"></span></button><button data-to="4" class=""><span data-t="repeat"></span></button></nav>
+ <button id="qmini" data-to="2" hidden><svg aria-hidden="true" class="qic "><use href="#qic-clock"/></svg><span id="qleft"></span><b></b><svg aria-hidden="true" class="qic "><use href="#qic-next"/></svg></button>
+ <div class="qview" data-step="0">
+  <div id="qintro">
+   <div class="qcover">
+    <img src="img/listen/mask-fit.webp" alt="A:AID 마스크 실제 착용 사진" fetchpriority="high">
+    <div class="qcovertext"><div class="qey">Mask guide</div>
+    <h1><span data-t="h1"></span><br><span data-t="h2"></span></h1>
+    <button data-act="fit" class="qfit"><span data-t="openFit"></span><svg aria-hidden="true" class="qic "><use href="#qic-plus"/></svg></button></div>
+   </div>
+   <ol class="qsteps"><li><b>01</b><span data-t="one"></span></li><li><b>02</b><span data-t="two"></span></li><li><b>03</b><span data-t="three"></span></li></ol>
+  </div>
+  <div id="qfitting" hidden>
+    <div class="qfittop"><div class="qey">A:AID Lab &nbsp; / &nbsp; Ergonomics</div><button data-act="fit" data-aria="close"><svg aria-hidden="true" class="qic "><use href="#qic-x"/></svg></button></div>
+    <div class="qblue">
+     <canvas id="aa15-net" aria-label="마스크 밀착 위치 개념도"></canvas>
+     <button data-spot="0" class="qspot qnose"><span>01 <span data-t="nose"></span></span></button>
+     <button data-spot="1" class="qspot qjaw"><span>02 <span data-t="jaw"></span></span></button>
+    </div>
+    <div class="qfitinfo"><div class="qpair"><button data-point="0" class=""><span data-t="nose"></span></button><button data-point="1" class=""><span data-t="jaw"></span></button></div><p id="qtip" aria-live="polite"></p></div>
+  </div>
+  <div class="qfoot"><p class="qprivacy" data-t="applycare"></p>
+   <button data-to="1" class="qmain"><span data-t="hello"></span><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></button>
+   <button class="qlink" data-to="2"><svg aria-hidden="true" class="qic "><use href="#qic-clock"/></svg><span data-t="quick"></span></button>
+  </div>
+  <details class="qdetails"><summary class=""><span data-t="cau"></span><svg aria-hidden="true" class="qic "><use href="#qic-plus"/></svg></summary><ul><li data-t="c3"></li><li data-t="c1"></li><li data-t="c2"></li><li data-t="c4"></li></ul></details>
+ </div>
+ <div hidden class="qview" data-step="1">
+  <div class="qbeforepic"><img id="qwater" src="img/listen/water.jpg" alt=""><div><div class="qey">Voices from skin</div><h2 data-t="beforeH"></h2></div></div>
+  <div class="qbody"><p data-t="beforeB"></p><div class="qchoices"><button data-pre="0" class=""><span data-t="feel0"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-pre="1" class=""><span data-t="feel1"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-pre="2" class=""><span data-t="feel2"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-pre="3" class=""><span data-t="feel3"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-pre="4" class=""><span data-t="feel4"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-pre="5" class=""><span data-t="feel5"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button></div><div class="qprivacy" data-t="noSend"></div></div>
+  <div class="qfoot"><button data-to="2" id="qtonext" class="qmain"><span data-t="nexttime"></span><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></button><button data-act="skippre" class="qlink"><span data-t="skip"></span></button></div>
+ </div>
+ <div hidden class="qview" data-step="2">
+  <div class="qdialbox">
+   <img id="qbg" alt="">
+   <div class="qey">Mask timer</div>
+   <h2 id="qtimehead"></h2>
+   <div class="qdial">
+    <svg viewBox="0 0 220 220" aria-hidden="true">
+     <circle cx="110" cy="110" r="101" fill="none" stroke="#d3e9ff35" stroke-width="3"/>
+     <circle cx="110" cy="110" r="101" fill="none" stroke="#b6eaff" id="qprogress" pathLength="100" stroke-width="3" transform="rotate(-90 110 110)"/>
+     <circle cx="110" cy="110" r="91" stroke="#b9dafe99" stroke-width="4" pathLength="120" stroke-dasharray=".22 1.78" fill="none"/>
+     <circle cx="110" cy="9" r="5" fill="white" id="qdot"/>
+    </svg>
+    <div><span id="qdigit" role="timer">15:00</span><span id="qtunit"></span></div>
+   </div>
+   <p id="qtimeinfo" aria-live="polite"></p>
+  </div>
+  <div class="qfoot qtimebuttons">
+   <div class="qpair" id="qmins"><button data-min="10">10 <span data-t="minutes"></span></button><button data-min="15">15 <span data-t="minutes"></span></button><button data-min="20">20 <span data-t="minutes"></span></button></div>
+   <button data-act="toggle" class="qmain" id="qgo"><span></span><svg aria-hidden="true" class="qic "><use href="#qic-play"/></svg><svg aria-hidden="true" class="qic "><use href="#qic-pause"/></svg><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></button>
+   <div class="qextra"><button data-act="reset" class="qlink"><span data-t="reset"></span></button><button data-act="finish" class="qlink"><span data-t="finish"></span></button></div>
+  </div>
+ </div>
+ <div hidden class="qview" data-step="3">
+  <div class="qbody qreview">
+   <div class="qey">Voices from skin</div>
+   <h2 data-t="afterH"></h2>
+   <p id="qprevious"></p>
+   <div class="qchoices"><button data-post="0" class=""><span data-t="feel0"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-post="1" class=""><span data-t="feel1"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-post="2" class=""><span data-t="feel2"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-post="3" class=""><span data-t="feel3"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-post="4" class=""><span data-t="feel4"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button><button data-post="5" class=""><span data-t="feel5"></span><svg aria-hidden="true" class="qic "><use href="#qic-check"/></svg></button></div>
+   <h3 data-t="sat"></h3>
+   <div class="qmoods"><button data-rating="0" data-aria="rate0"><svg class="qface" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.4"/><path d="M14.3 15v1.6M25.7 15v1.6"/><path d="M13 28Q20 17 27 28"/></svg></button><button data-rating="1" data-aria="rate1"><svg class="qface" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.4"/><path d="M14.3 15v1.6M25.7 15v1.6"/><path d="M14 26Q20 21 26 26"/></svg></button><button data-rating="2" data-aria="rate2"><svg class="qface" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.4"/><path d="M14.3 15v1.6M25.7 15v1.6"/><path d="M14 25h12"/></svg></button><button data-rating="3" data-aria="rate3"><svg class="qface" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.4"/><path d="M14.3 15v1.6M25.7 15v1.6"/><path d="M14 23Q20 30 26 23"/></svg></button><button data-rating="4" data-aria="rate4"><svg class="qface" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.4"/><path d="M11.7 17q3-5 6 0M22.3 17q3-5 6 0"/><path d="M12.7 22Q20 34 27.3 22Z"/></svg></button></div>
+   <div id="qlabels"><span data-t="rate0"></span><b id="qrated" aria-live="polite"></b><span data-t="rate4"></span></div>
+   <details id="qnote" class="qdetails"><summary class=""><span data-t="note"></span><small data-t="optional"></small><svg aria-hidden="true" class="qic "><use href="#qic-plus"/></svg></summary>
+    <textarea rows="3" maxlength="300" data-aria="note"></textarea></details>
+   <div class="qprivacy" data-t="noSend"></div>
+  </div>
+  <div class="qfoot"><button data-act="results" class="qmain"><span data-t="record"></span><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></button><button data-to="4" class="qlink"><span data-t="shop"></span></button></div>
+ </div>
+ <div hidden class="qview" data-step="5">
+  <div class="qbody qresult">
+   <div class="qey">Voices from skin</div><h2 data-t="ready"></h2>
+   <div class="qcompare"><div><span data-t="before"></span><strong id="qprev"></strong></div><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg><div><span data-t="after"></span><strong id="qafter"></strong></div></div>
+   <div class="qread"><span data-t="score"></span><strong id="qscore"></strong></div>
+   <div id="qwritten"></div>
+   <div class="qprivacy" data-t="here"></div><a id="qsend" class="qlink" data-t="mail" href="mailto:aesthetic.aid.global@gmail.com"></a><p class="qprivacy" data-t="mailhelp"></p>
+   <div id="qhelp"><p data-t="help"></p><a href="tel:07080953520">070-8095-3520</a></div>
+  </div>
+  <div class="qfoot"><button data-to="4" id="qrep" class="qmain"><span data-t="reuse"></span><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></button><button data-to="3" class="qlink"><span data-t="edit"></span></button></div>
+ </div>
+ <div hidden class="qview" data-step="4">
+   <div class="qproduct">
+    <img src="img/mask-pouch.webp" alt="A:AID 하이드레이션 앤 스킨 서포트 마스크 파우치">
+    <div><div class="qey">A:AID Shop</div><h2 data-t="home"></h2><p data-t="title"></p><small>25 g &nbsp; / &nbsp; 0.88 oz.</small></div>
+   </div>
+   <div class="qbody qbuybody">
+    <label for="qopt" data-t="packlabel"></label>
+    <select id="qopt" class=""><option value="0" data-t="pack0"></option><option value="1" data-t="pack1"></option><option value="2" data-t="pack2"></option><option value="3" data-t="pack3"></option><option value="4" data-t="pack4"></option></select>
+    <div class="qprices" aria-live="polite"><strong id="qmoney"></strong><span id="qeach"></span></div>
+    <div class="qread"><span data-t="deliveryname"></span><span id="qfee"></span></div>
+    <div class="qread"><span data-t="estimate"></span><strong id="qtotal"></strong></div>
+    <p class="qprivacy" data-t="final"></p>
+   </div>
+   <div class="qfoot">
+    <a id="qshop" href="https://aaid.kr/product/detail.html?product_no=52#aaid-buy" class="qmain" target="_blank" rel="noopener"><span data-t="now"></span><svg aria-hidden="true" class="qic "><use href="#qic-arrow"/></svg></a>
+    <button data-to="0" class="qlink"><span data-t="restart"></span></button>
+   </div>
+ </div>
+<nav class="qmore"><a href="skin-notes.html" data-t="qMore"></a><a href="skin-notes.html#ingredients" data-t="useInfo"></a><a href="https://aaid.kr/#lab">A:AID Lab</a></nav></main>
+</div>
+</div>
+<noscript>시트를 10~20분 후 떼어내세요. <a href="https://aaid.kr/product/detail.html?product_no=52#aaid-buy">공식몰에서 재구매</a></noscript>
+<script>
+(()=>{
+const dict={"ko":{"u1":"세안 후 피부결을 가볍게 정돈해요.","u2":"시트를 펼쳐 눈과 입 위치를 맞추고 얼굴에 밀착해요.","u3":"10~20분 뒤 떼고, 남은 에센스는 가볍게 두드려 흡수시켜요.","cau":"사용 전 주의사항","c1":"사용 중 또는 사용 후 직사광선에 의해 사용 부위가 붉어지거나 붓거나 가려운 등 이상 증상이 있으면 전문의 등과 상담하세요.","c2":"상처가 있는 부위 등에는 사용을 자제하세요.","c3":"시술을 받았다면 사용 여부와 시점을 담당 의료진에게 먼저 확인하세요.","c4":"어린이의 손이 닿지 않는 곳에, 직사광선을 피해 보관하세요.","inciH":"전성분","kind":"마스크팩","first":"하이드레이션 &","last":"스킨 서포트 마스크","lead":"세안 후 당기는 피부를 위한 10~20분 보습 케어","packlabel":"구성 선택","quantity":"수량","per":"1매","single":"낱장","box":"박스","estimate":"예상 결제금액","incl":"기본 배송비 포함","cartlabel":"장바구니","now":"공식몰에서 구매하기","sub":"상품금액","deliveryname":"배송비","formulahead":"한 장에 담은 성분","f1h":"히알루론산 10종 · 글리세린 · 베타인","f2h":"판테놀 · 알란토인","f3h":"향료 무첨가","usetitle":"이렇게 사용하세요","step1":"세안 후 준비","step2":"얼굴에 밀착","step3":"10~20분 뒤 제거","labelinfo":"제품 표시 정보","returns":"배송 · 교환 및 반품","contact":"교환이나 반품은 고객센터로 먼저 문의해 주세요.","pic0":"제품 컷","pic1":"착용 컷","pic2":"시트 확대","ftab0":"보습","ftab1":"컨디셔닝","ftab2":"향료","bundle":"구매 구성","setname":"1세트","detailname":"상세페이지","change":"다른 구성 선택","seebag":"장바구니 보기","pitch1":"세안 후 볼이 당길 때,","pitch2":"보습 마스크 한 장","title":"하이드레이션 & 스킨 서포트 마스크","ordernow":"구성 선택 · 구매하기","sheet":"시트","guide":"사용법","after":"사용 후","zoom":"시트 결 확대","zoomout":"전체 보기","fabric":"시트 표면 연출 이미지","fitTitle":"얼굴의 굴곡을 따라","aSide":"코 옆부터 가볍게","aNote":"눈과 입에 맞춰 시트를 펼친 뒤, 손끝으로 콧방울 옆을 가볍게 눌러 주세요. 남은 주름은 볼 바깥쪽으로 펴 주세요.","bSide":"턱선을 따라 매끄럽게","bNote":"입 아래 시트를 턱 중앙에 맞추고 양쪽 귀 방향으로 펴 주세요. 턱 아래로 남는 시트는 턱선을 따라 감싸 주세요.","mapinfo":"부위별 사용법을 보여주는 개념도","qrTitle":"마스크를 붙였다면, 타이머를 켜세요","qrBody":"파우치의 QR 코드를 찍고 10분, 15분, 20분 중 원하는 시간을 고르세요. 팩을 떼어낸 뒤에는 오늘의 사용감을 남겨주세요.","closeOpt":"옵션 닫기","pickAgain":"다시 구매 구성 보기","askus":"상품 문의","halt":"사용 후 피부가 불편하면 사용을 중단하고 주의사항을 확인하세요.","ingredients":"보습 성분","prep":"세안 후","thread":"시트와 에센스","pick":"구매 구성","start":"타이머 시작","ratio":"1매 기준","pickshort":"구성 보기","before":"사용 전","clock":"타이머","repeat":"재구매","h1":"마스크 한 장,","h2":"이렇게 쓰세요","openFit":"밀착 가이드","one":"세안 후 피부결을 정돈해 주세요.","two":"눈과 입에 맞춰 시트를 펼치고 코 옆과 턱선을 가볍게 눌러 주세요.","three":"10~20분 뒤 시트를 떼고 남은 에센스를 가볍게 두드려 주세요.","hello":"피부와 대화하기","quick":"이미 붙였다면 타이머 바로 가기","close":"닫기","nose":"코 옆","jaw":"턱선","beforeH":"지금 피부는 어떤가요?","beforeB":"한 가지만 골라보세요. 팩을 떼고 나서 사용 전과 비교해 볼 수 있어요.","feel0":"당겨요","feel1":"건조해요","feel2":"번들거려요","feel3":"편안해요","feel4":"촉촉해요","feel5":"잘 모르겠어요","skip":"건너뛰기","nexttime":"타이머로 이동","noSend":"선택한 내용은 자동 전송되지 않아요.","minutes":"분","choose":"마스크를 붙였나요?","chooseB":"원하는 시간을 고르고 시작하세요.","timing":"잠시 눈을 감고 쉬어보세요","only":"남은 시간은 이 화면에서 확인해 주세요.","rest":"지금은 일시정지 상태예요","timeup":"이제 시트를 떼어내세요","pat":"남은 에센스는 손끝으로 가볍게 두드려 주세요.","pause":"일시정지","resume":"이어서 시작","reset":"시간 다시 설정","finish":"팩을 뗐어요","toAfter":"사용감 남기기","left":"남은 시간","afterH":"팩을 떼고 나니 어떤가요?","sat":"오늘 마스크에 얼마나 만족하셨나요?","rate0":"매우 아쉬워요","rate1":"아쉬워요","rate2":"보통이에요","rate3":"좋아요","rate4":"아주 좋아요","note":"A:AID Lab에 한마디","optional":"선택","record":"사용감 확인하기","ready":"오늘의 피부 기록","here":"선택한 내용은 이 화면에서만 확인할 수 있어요.","score":"만족도","edit":"다시 선택하기","missing":"선택 안 함","help":"사용 중 불편한 점이 있었다면 고객센터에 문의해 주세요.","reuse":"같은 마스크 다시 구매하기","home":"집에서도 같은 마스크로","pack0":"낱장 · 1매","pack1":"1박스 · 5매","pack2":"2박스 · 10매","pack3":"5박스 · 25매","pack4":"10박스 · 50매","free":"무료배송","restart":"처음으로","cancel":"취소","shop":"같은 마스크 보기","lab":"밀착감이나 사용 후 느낌을 적어주세요. 진료 정보는 제외해 주세요.","timerHint":"타이머 없이 사용감 남기기","qMore":"피부 대화 더보기","useInfo":"전성분","mail":"Lab에 이메일로 의견 보내기","applycare":"시술을 받았다면 사용 시점을 담당 의료진에게 먼저 확인해 주세요.","mailhelp":"메일 앱에서 내용을 확인하고 전송해 주세요. 이름이나 진료 정보는 적지 않으셔도 됩니다.","final":"최종 금액과 배송비는 공식몰에서 확인해 주세요."},"en":{"u1":"After cleansing, lightly prep your skin.","u2":"Unfold the sheet, line up the eye and mouth openings, and smooth it onto your face.","u3":"Remove after 10–20 minutes and gently pat in the remaining essence.","cau":"Precautions","c1":"If redness, swelling, itching or other abnormal symptoms appear during or after use, including from direct sunlight, consult a dermatologist.","c2":"Avoid use on areas with wounds.","c3":"If you have had a skin procedure, ask your clinician whether and when to use it.","c4":"Keep out of reach of children and away from direct sunlight.","inciH":"Full ingredients","kind":"Sheet masks","first":"Hydration &","last":"Skin Support Mask","lead":"A moisturizing sheet mask for skin that feels tight after cleansing.","packlabel":"Choose a pack","quantity":"Quantity","per":"per sheet","single":"Single","box":"box","estimate":"Estimated total","incl":"Incl. standard shipping","cartlabel":"Add to bag","now":"Buy at A:AID","sub":"Subtotal","deliveryname":"Delivery","formulahead":"Inside the mask","f1h":"Hyaluronic acid, glycerin & betaine","f2h":"Panthenol & allantoin","f3h":"No added fragrance","usetitle":"How to use","step1":"Prep","step2":"Fit the sheet","step3":"Remove after 10–20 min","labelinfo":"Product information","returns":"Delivery and returns","contact":"Contact customer support before returning or exchanging an item.","pic0":"Pouch","pic1":"On skin","pic2":"Fabric","ftab0":"Hydration","ftab1":"Conditioning","ftab2":"Scent","bundle":"Pack","setname":"Set","detailname":"Product details","change":"Change selection","seebag":"View bag","pitch1":"When cheeks feel tight","pitch2":"after cleansing","title":"Hydration & Skin Support Mask","ordernow":"Choose your pack","sheet":"Sheet","guide":"Guide","after":"After","zoom":"Magnify sheet","zoomout":"Full view","fabric":"Styled close-up of the sheet","fitTitle":"Follow your contours","aSide":"Around the nose","aNote":"Line up the eye and mouth openings. Gently press the sheet beside your nose and smooth any creases out toward your cheeks.","bSide":"Along the jaw","bNote":"Center the lower part of the sheet on your chin. Smooth toward your ears and tuck any extra fabric under your jaw.","mapinfo":"Illustration of sheet placement","qrTitle":"Ready to set your timer?","qrBody":"Scan the pouch to set a 10, 15 or 20 minute timer. Once the mask is off, let us know how it felt.","closeOpt":"Close options","pickAgain":"Choose your pack","askus":"Contact us","halt":"If discomfort occurs, stop use and read the precautions.","ingredients":"Ingredients","prep":"After cleansing","thread":"Sheet and essence","pick":"Options","start":"Start timer","ratio":"per sheet","pickshort":"Choose pack","before":"Before","clock":"Timer","repeat":"Shop","h1":"Your mask,","h2":"step by step","openFit":"Fit guide","one":"Cleanse your face and prep your skin.","two":"Align the openings with your eyes and mouth. Smooth the sheet around your nose and jaw.","three":"Remove after 10–20 minutes and gently pat in the remaining essence.","hello":"Check in with your skin","quick":"Already wearing it? Go to timer","close":"Close","nose":"Nose","jaw":"Jaw","beforeH":"How does your skin feel?","beforeB":"Pick the closest match. You can compare it with how your skin feels afterwards.","feel0":"Tight","feel1":"Dry","feel2":"Oily","feel3":"Comfortable","feel4":"Hydrated","feel5":"Not sure","skip":"Skip","nexttime":"Go to timer","noSend":"Your choices are not sent automatically.","minutes":"min","choose":"Mask on?","chooseB":"Choose a duration and press start.","timing":"Take a moment to rest","only":"Check the time left on this screen.","rest":"Timer paused","timeup":"Time to remove the mask","pat":"Gently pat in the remaining essence.","pause":"Pause","resume":"Resume","reset":"Reset timer","finish":"I took it off","toAfter":"Share feedback","left":"Time left","afterH":"How does it feel now?","sat":"How satisfied are you with the mask?","rate0":"Very unhappy","rate1":"Unhappy","rate2":"Neutral","rate3":"Happy","rate4":"Very happy","note":"A note for A:AID Lab","optional":"Optional","record":"See my check-in","ready":"Today’s check-in","here":"Your check-in stays on this screen.","score":"Rating","edit":"Edit choices","missing":"Skipped","help":"Contact us if you had any trouble with the mask.","reuse":"Shop this mask","home":"Your mask for home","pack0":"Single sheet","pack1":"1 box · 5 sheets","pack2":"2 boxes · 10 sheets","pack3":"5 boxes · 25 sheets","pack4":"10 boxes · 50 sheets","free":"Free shipping","restart":"Back to guide","cancel":"Cancel","shop":"View the mask","lab":"Tell us how it felt, without medical details.","timerHint":"Skip timer and check in","qMore":"More skin questions","useInfo":"Ingredients","mail":"Email A:AID Lab","applycare":"After a procedure, check with your clinician before using a mask.","mailhelp":"Check the draft before sending. No personal or treatment details are needed.","final":"Confirm the total and shipping in the store."},"zh-Hans":{"u1":"洁面后轻轻整理肌肤。","u2":"展开面膜，对准眼部和嘴部位置，贴合面部。","u3":"10～20 分钟后取下，轻拍剩余精华帮助吸收。","cau":"使用注意事项","c1":"使用中或使用后，如因阳光直射等使用部位出现发红、肿胀、瘙痒等异常症状，请咨询皮肤科医生。","c2":"请避免在有伤口的部位使用。","c3":"如接受过医美项目，请先向主治医生确认是否可以使用及使用时间。","c4":"请存放于儿童接触不到的地方，避免阳光直射。","inciH":"全成分","kind":"面膜","first":"水润保湿","last":"面膜","lead":"洁面后感觉肌肤紧绷时，用一片面膜补充水分。","packlabel":"选择规格","quantity":"数量","per":"每片","single":"单片","box":"盒","estimate":"预计合计","incl":"含基本运费","cartlabel":"加入购物车","now":"前往官方商城购买","sub":"商品金额","deliveryname":"运费","formulahead":"一片面膜的配方","f1h":"10种透明质酸、甘油与甜菜碱","f2h":"泛醇与尿囊素","f3h":"不添加香精","usetitle":"使用方法","step1":"清洁肌肤","step2":"贴合面部","step3":"10至20分钟后取下","labelinfo":"产品信息","returns":"配送与退换货","contact":"如需退换货，请先联系客服。","pic0":"包装","pic1":"使用图","pic2":"膜布","ftab0":"保湿","ftab1":"调理","ftab2":"香气","bundle":"规格","setname":"组","detailname":"产品详情","change":"更改选项","seebag":"查看购物车","pitch1":"洗脸后双颊紧绷时，","pitch2":"敷一片保湿面膜","title":"水润保湿面膜","ordernow":"选择规格购买","sheet":"膜布","guide":"使用方法","after":"敷后","zoom":"放大膜布","zoomout":"查看全图","fabric":"膜布质感示意图","fitTitle":"顺着脸部轮廓贴合","aSide":"轻按鼻翼","aNote":"对准眼睛和嘴巴贴上面膜，轻按鼻翼两侧，向两颊外侧抚平褶皱。","bSide":"顺着下颌线","bNote":"将膜布下缘对准下巴中央，向两耳方向抚平，多余部分沿下颌线包住。","mapinfo":"面膜贴合示意图","qrTitle":"敷好面膜后，开启计时器","qrBody":"扫描包装上的二维码，选择10、15或20分钟。取下面膜后，欢迎分享使用感受。","closeOpt":"收起规格","pickAgain":"重新选择规格","askus":"咨询","halt":"如有不适请停止使用并查看注意事项。","ingredients":"成分","prep":"洁面后","thread":"膜布和精华","pick":"规格","start":"开始计时","ratio":"每片","pickshort":"选择规格","before":"敷前","clock":"计时","repeat":"回购","h1":"一片面膜","h2":"这样敷","openFit":"贴合指南","one":"洁面后整理肤质。","two":"对准眼睛和嘴巴，展开面膜，轻按鼻翼和下颌。","three":"10～20分钟后取下面膜，轻拍剩余精华。","hello":"倾听肌肤","quick":"已敷上？直接计时","close":"关闭","nose":"鼻翼","jaw":"下颌","beforeH":"现在肌肤感觉如何？","beforeB":"选择最贴近的感受，取下面膜后再比较。","feel0":"紧绷","feel1":"干燥","feel2":"油亮","feel3":"舒适","feel4":"水润","feel5":"不确定","skip":"跳过","nexttime":"进入计时器","noSend":"不会自动发送您的选择。","minutes":"分钟","choose":"敷好面膜了吗？","chooseB":"选择时间后开始。","timing":"闭上眼睛，休息片刻","only":"请在此页面查看剩余时间。","rest":"计时已暂停","timeup":"请取下面膜","pat":"用指尖轻拍剩余精华。","pause":"暂停","resume":"继续","reset":"重新设置","finish":"已取下面膜","toAfter":"记录感受","left":"剩余时间","afterH":"取下后感觉如何？","sat":"对这次使用体验满意吗？","rate0":"非常不满意","rate1":"不满意","rate2":"一般","rate3":"满意","rate4":"非常满意","note":"给 A:AID Lab 留言","optional":"选填","record":"查看使用感受","ready":"今天的肌肤记录","here":"本次记录仅在本页显示。","score":"满意度","edit":"重新选择","missing":"未选择","help":"如有不便，请联系客服。","reuse":"回购同款面膜","home":"在家继续使用同款","pack0":"单片","pack1":"1盒 · 5片","pack2":"2盒 · 10片","pack3":"5盒 · 25片","pack4":"10盒 · 50片","free":"免运费","restart":"返回首页","cancel":"取消","shop":"查看同款","lab":"请分享使用感受，不要填写医疗信息。","timerHint":"跳过计时，记录感受","qMore":"深入了解肌肤","useInfo":"全成分","mail":"向实验室发送邮件","applycare":"如已接受疗程，请先向医护人员确认使用时间。","mailhelp":"请在邮件应用中确认后发送，无需填写个人或医疗信息。","final":"最终金额和运费以商城为准。"},"zh-Hant":{"u1":"潔面後輕輕整理肌膚。","u2":"展開面膜，對準眼部和嘴部位置，貼合面部。","u3":"10～20 分鐘後取下，輕拍剩餘精華幫助吸收。","cau":"使用注意事項","c1":"使用中或使用後，如因陽光直射等使用部位出現發紅、腫脹、瘙癢等異常症狀，請諮詢皮膚科醫生。","c2":"請避免在有傷口的部位使用。","c3":"如接受過醫美專案，請先向主治醫生確認是否可以使用及使用時間。","c4":"請存放於兒童接觸不到的地方，避免陽光直射。","inciH":"全成分","kind":"面膜","first":"水潤保濕","last":"面膜","lead":"潔面後感覺肌膚緊繃時，用一片面膜補充水分。","packlabel":"選擇規格","quantity":"數量","per":"每片","single":"單片","box":"盒","estimate":"預估合計","incl":"含基本運費","cartlabel":"加入購物車","now":"前往官方商城購買","sub":"商品金額","deliveryname":"運費","formulahead":"一片面膜的配方","f1h":"10種玻尿酸、甘油與甜菜鹼","f2h":"泛醇與尿囊素","f3h":"不添加香精","usetitle":"使用方法","step1":"清潔肌膚","step2":"貼合臉部","step3":"10至20分鐘後取下","labelinfo":"產品資訊","returns":"配送與退換貨","contact":"如需退換貨，請先聯繫客服。","pic0":"包裝","pic1":"使用圖","pic2":"膜布","ftab0":"保濕","ftab1":"調理","ftab2":"香氣","bundle":"規格","setname":"組","detailname":"產品詳情","change":"更改選項","seebag":"查看購物車","pitch1":"洗臉後雙頰緊繃時，","pitch2":"敷一片保濕面膜","title":"水潤保濕面膜","ordernow":"選擇規格購買","sheet":"膜布","guide":"使用方法","after":"敷後","zoom":"放大膜布","zoomout":"查看全圖","fabric":"膜布質感示意圖","fitTitle":"順著臉部輪廓服貼","aSide":"輕按鼻翼","aNote":"對準眼睛和嘴巴貼上面膜，輕按鼻翼兩側，向兩頰外側撫平皺褶。","bSide":"順著下顎線","bNote":"將膜布下緣對準下巴中央，向兩耳方向撫平，多餘部分沿下顎線包住。","mapinfo":"面膜服貼示意圖","qrTitle":"敷好面膜後，開啟計時器","qrBody":"掃描包裝上的 QR Code，選擇10、15或20分鐘。取下面膜後，歡迎分享使用感受。","closeOpt":"收起規格","pickAgain":"重新選擇規格","askus":"諮詢","halt":"如有不適請停止使用並查看注意事項。","ingredients":"成分","prep":"潔面後","thread":"膜布和精華","pick":"規格","start":"開始計時","ratio":"每片","pickshort":"選擇規格","before":"敷前","clock":"計時","repeat":"回購","h1":"一片面膜","h2":"這樣敷","openFit":"服貼指南","one":"潔面後調理肌膚。","two":"對準眼睛和嘴巴，展開面膜，輕按鼻翼和下顎。","three":"10～20分鐘後取下面膜，輕拍剩餘精華。","hello":"聆聽肌膚","quick":"已敷上？直接計時","close":"關閉","nose":"鼻翼","jaw":"下顎","beforeH":"現在肌膚感覺如何？","beforeB":"選擇最貼近的感受，取下面膜後再比較。","feel0":"緊繃","feel1":"乾燥","feel2":"油亮","feel3":"舒適","feel4":"水潤","feel5":"不確定","skip":"跳過","nexttime":"前往計時器","noSend":"不會自動傳送您的選擇。","minutes":"分鐘","choose":"敷好面膜了嗎？","chooseB":"選擇時間後開始。","timing":"閉上眼睛，休息片刻","only":"請在此頁面查看剩餘時間。","rest":"計時已暫停","timeup":"請取下面膜","pat":"用指尖輕拍剩餘精華。","pause":"暫停","resume":"繼續","reset":"重新設定","finish":"已取下面膜","toAfter":"記錄感受","left":"剩餘時間","afterH":"取下後感覺如何？","sat":"對這次使用體驗滿意嗎？","rate0":"非常不滿意","rate1":"不滿意","rate2":"普通","rate3":"滿意","rate4":"非常滿意","note":"給 A:AID Lab 留言","optional":"選填","record":"查看使用感受","ready":"今天的肌膚記錄","here":"本次紀錄只會在此頁顯示。","score":"滿意度","edit":"重新選擇","missing":"未選擇","help":"如有不便，請聯絡客服。","reuse":"回購同款面膜","home":"在家繼續使用同款","pack0":"單片","pack1":"1盒 · 5片","pack2":"2盒 · 10片","pack3":"5盒 · 25片","pack4":"10盒 · 50片","free":"免運費","restart":"返回首頁","cancel":"取消","shop":"查看同款","lab":"請分享使用感受，不要填寫醫療資訊。","timerHint":"跳過計時，記錄感受","qMore":"深入瞭解肌膚","useInfo":"全成分","mail":"寄信給實驗室","applycare":"若已接受療程，請先向醫護人員確認使用時間。","mailhelp":"請在郵件應用程式中確認後傳送，無需填寫個人或醫療資訊。","final":"最終金額和運費以商城為準。"}};
+function wire(one,state){
+ const canvas=one('#aa15-net'),ctx=canvas.getContext('2d');
+ canvas.width=1440;canvas.height=1050;ctx.scale(3,3);
+ const {pow,exp,sqrt,abs,sin,cos,PI}=Math;
+ function project(u,v){
+   const bump=(a,b,c,d)=>exp(-(((u-a)/c)**2+((v-b)/d)**2));
+   const z=sqrt(Math.max(0,1-.9*u*u-.54*v*v))*1.18-.085*bump(0,-.65,.86,.2)
+    -.113*(bump(.38,-.15,.26,.126)+bump(-.38,-.15,.26,.126))
+    +.11*(bump(.55,.085,.31,.28)+bump(-.55,.085,.31,.28))
+    +.25*bump(0,.03,.142,.29)+.24*bump(0,.181,.141,.106)
+    +.10*bump(0,.43,.39,.17)+.084*bump(0,.77,.29,.16);
+   return [260+112*u-51*z+6*v,173+154*v-9*u-5*z];
+ }
+ const edge=(v)=>pow(Math.max(0,1-pow(abs(v),2.27)),.47)*(1-.31*pow(Math.max(0,v+.03),1.7));
+ function valid(u,v){
+   const a=abs(u),e=edge(v);
+   if(a>=e||abs(v)>.999)return false;
+   if(((a-.375)/.244)**2+((v+.146+.089*(a-.37))/.104)**2<1)return false;
+   if((u/.324)**2+((v-.463+.032*(u/.32)**2)/.087)**2<1)return false;
+   if(a<.225&&v>-.029&&abs(v-.259+5.2*pow(a,2.73))<.009)return false;
+   if(a>.7&&abs(v-.113+.16*(a-.65))<.038*(a-.7))return false;
+   if(a>.39&&abs(v-.41-.83*(a-.39))<.075*(a-.39))return false;
+   if(v>.76&&a<(v-.76)*.04)return false;
+   return true;
+ }
+ const aura=ctx.createRadialGradient(214,160,15,236,178,164);
+ aura.addColorStop(0,'#649fed44');aura.addColorStop(1,'#519ceb00');ctx.fillStyle=aura;ctx.fillRect(50,0,380,350);
+ const glaze=ctx.createLinearGradient(100,84,362,210);
+ glaze.addColorStop(0,'#94cfff');glaze.addColorStop(.32,'#c5ecff');glaze.addColorStop(.5,'#6bafe9');glaze.addColorStop(.8,'#609fd6');glaze.addColorStop(1,'#bdefff');
+ ctx.strokeStyle=glaze;
+ for(let pass=0;pass<=2;pass++){
+   const n=pass===0?48:pass===1?31:78;
+   ctx.lineWidth=pass===0?.83:pass===1?.73:.35;
+   ctx.globalAlpha=pass===0?.67:pass===1?.68:.34;
+   ctx.beginPath();
+   for(let i=-n;i<=n;i++){
+     let pen=false;
+     for(let j=-190;j<=190;j++){
+       let x=pass===1?i/n:j/190,y=pass===1?j/190:i/n;
+       if(pass===2)y+=x*.45;
+       if(pass===1)x*=1-.12*y*y;
+       if(!valid(x,y)){pen=false;continue}
+       let pt=project(x,y);
+       if(pen)ctx.lineTo(...pt);else ctx.moveTo(...pt);pen=true;
+     }
+   }
+   ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+ function trace(count,f,line=.97,color='#caf2ff'){
+   ctx.beginPath();ctx.lineWidth=line;ctx.strokeStyle=color;
+   for(let i=0;i<=count;i++){const [x,y]=f(i/count);ctx.lineTo(...project(x,y))}ctx.stroke()
+ }
+ for(const side of [-1,1]){
+   trace(280,t=>[side*edge(2*t-1),2*t-1]);
+   trace(120,t=>{let a=.375+.244*cos(t*PI*2);return [side*a,-.146-.089*(a-.37)+.104*sin(t*PI*2)]});
+   trace(100,t=>[side*t*.223,.259-5.2*pow(.223*t,2.73)],1.4);
+   trace(90,t=>[side*(.39+t*.3),.41+.83*t*.3],1.08);
+ }
+ trace(165,t=>[.324*cos(t*PI*2),.463-.032*cos(t*PI*2)**2+.087*sin(t*PI*2)]);
+ ctx.lineWidth=.7;ctx.strokeStyle='#b3dcffe0';
+ for(const x of [12,468])for(const y of [11,339]){ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke()}
+ ;[[.25,.19,94,153,24], [.36,.718,381,285,469]].forEach(([u,v,el,ey,end],i)=>{
+   let [x,y]=project(u,v),active=state.pt===i;
+   const point=one('[data-spot="'+i+'"]');
+   point.style.left=(x*100/480)+'%';point.style.top=(y*100/350)+'%';
+   ctx.beginPath();ctx.strokeStyle=active?'#f8feff':'#b7d9fe';ctx.lineWidth=1.15;
+   ctx.moveTo(x,y);ctx.lineTo(el,ey);ctx.lineTo(end,ey);ctx.stroke();
+   if(active){ctx.beginPath();ctx.arc(x,y,17,0,PI*2);ctx.fillStyle='#6dd5ff57';ctx.fill()}
+   ctx.beginPath();ctx.arc(x,y,9.7,0,PI*2);ctx.fillStyle='#0a3465';ctx.fill();ctx.stroke();
+   ctx.fillStyle=active?'#fff':'#97d3ff';ctx.beginPath();ctx.arc(x,y,4,0,PI*2);ctx.fill();
+ });
+}
+(function(){
+const root=document.getElementById('aaid-qr-studio');
+const one=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
+const say=(q,v)=>{one(q).textContent=v},show=(q,b)=>{one(q).hidden=!b};
+const press=(key,k)=>all('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset[key])===k)));
+const state={lang:'ko',screen:0,pt:0,fit:false,minutes:15,pack:1,deadline:0,remaining:-1};
+const tr=k=>dict[state.lang][k];
+const chosen={pre:-1,post:-1,rating:-1};
+const select=one('select'),pack=one('#qopt'),note=one('textarea');
+const names=['Guide','Before','Timer','After','Reorder','Summary'];
+const key='aaid-mask-clock-v1';
+let interval=null,lock=null,pending=false;
+async function keepOn(active){
+ if(!active||document.hidden){if(lock){const temp=lock;lock=null;await temp.release().catch(()=>{})}return}
+ if(!navigator.wakeLock||lock||pending)return;
+ pending=true;
+ try{
+  const handle=await navigator.wakeLock.request('screen');
+  if(!state.deadline||document.hidden){await handle.release();return}
+  lock=handle;handle.addEventListener('release',()=>{if(handle===lock)lock=null});
+ }catch{}finally{pending=false}
+}
+function save(){
+ const mode=state.deadline?'running':state.remaining===0?'finished':state.remaining>0?'paused':'idle';
+ const clock={mode,duration:state.minutes*60,left:Math.ceil(left()/1000),until:state.deadline,savedAt:Date.now()};
+ try{localStorage.setItem(key,JSON.stringify(clock))}catch{}
+}
+function syncSaved(initial){
+ try {
+  const v=JSON.parse(localStorage.getItem(key)),now=Date.now();
+  if(!v){if(!initial)clearTime();return}
+  if(![600,900,1200].includes(v.duration)||!Number.isInteger(v.left)||v.left<0||v.left>v.duration||!Number.isSafeInteger(v.savedAt)||now-v.savedAt>7200000||v.savedAt>now+60000||!Number.isSafeInteger(v.until)||v.until<0||v.until>v.savedAt+v.duration*1000+1000)return;
+  clearTime();state.minutes=v.duration/60;
+  if(v.mode==='running'&&v.until>now)state.deadline=v.until;
+  else if(v.mode==='paused')state.remaining=v.left*1000;
+  else if(v.mode==='finished'||v.mode==='running')state.remaining=0;
+  if(initial&&v.mode!=='idle')state.screen=2;
+ }catch{}
+}
+function fit(){
+ show('#qintro',!state.fit);show('#qfitting',state.fit);
+ if(!state.fit)return;
+ wire(one,state);press('spot',state.pt);press('point',state.pt);
+ say('#qtip',tr(state.pt?'bNote':'aNote'));
+}
+const money=n=>state.lang==='ko'?n.toLocaleString('en-US')+'원':'₩'+n.toLocaleString('en-US');
+function shop(){
+ const k=state.pack,cost=[4000,17000,32000,75000,140000][k],amount=[1,5,10,25,50][k];
+ const ship=cost<32000?2500:0,each=money(cost/amount);
+ pack.value=String(k);
+ say('#qmoney',money(cost));say('#qfee',ship?money(ship):tr('free'));
+ say('#qeach',state.lang==='en'?each+' '+tr('per'):tr('per')+' '+each);
+ say('#qtotal',money(cost+ship));
+ const link=new URL('https://aaid.kr/product/detail.html?product_no=52&utm_source=package_qr&utm_medium=qr&utm_campaign=mask_reorder&aa_v=15#aaid-buy');
+ link.searchParams.set('aa_pack',amount);link.searchParams.set('aa_lang',state.lang);
+ one('#qshop').href=link.href;
+ const notice={ko:'새 창',en:'opens in a new tab','zh-Hans':'新窗口','zh-Hant':'新視窗'};
+ one('#qshop').setAttribute('aria-label',tr('now')+' ('+notice[state.lang]+')');
+}
+function feelings(){
+ for(const k in chosen)press(k,chosen[k]);
+ const {pre,post,rating}=chosen;
+ const feel=n=>tr(n<0?'missing':'feel'+n);
+ one('#qtonext').disabled=pre<0;
+ show('#qprevious',pre>=0);say('#qprevious',tr('before')+'  ·  '+feel(pre));
+ say('#qrated',rating>0&&rating<4?tr('rate'+rating):'');
+ one('[data-act="results"]').disabled=post<0&&rating<0&&!note.value.trim();
+ say('#qprev',feel(pre));say('#qafter',feel(post));
+ say('#qscore',tr(rating<0?'missing':'rate'+rating));
+ const mail=[tr('before')+' · '+feel(pre),tr('after')+' · '+feel(post),tr('score')+' · '+tr(rating<0?'missing':'rate'+rating),note.value.trim()].join(String.fromCharCode(10));
+ one('#qsend').href='mailto:aesthetic.aid.global@gmail.com?subject='+encodeURIComponent('A:AID | Listen to your skin')+'&body='+encodeURIComponent(mail);
+ const low=rating>=0&&rating<=1;
+ show('#qhelp',low);say('#qrep span',tr(low?'shop':'reuse'));
+ show('#qwritten',Boolean(note.value.trim()));say('#qwritten',note.value.trim());
+}
+function left(){
+ return state.deadline?Math.max(0,state.deadline-Date.now()):state.remaining<0?state.minutes*60000:state.remaining;
+}
+function clockDigits(){
+ const ms=left(),seconds=Math.ceil(ms/1000),f=ms/(state.minutes*60000);
+ const digits=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+ say('#qdigit',digits);say('#qmini b',digits);
+ one('#qprogress').setAttribute('stroke-dasharray',(f*100)+' 100');
+ one('#qdot').setAttribute('transform','rotate('+(-360*(1-f))+' 110 110)');
+}
+function clearTime(){
+ state.deadline=0;state.remaining=-1;
+ if(interval!==null){clearInterval(interval);interval=null}
+}
+function clock(){
+ if(state.deadline&&left()===0){clearTime();state.remaining=0; if(!document.hidden)navigator.vibrate?.([300,150,300]);save()}
+ const running=state.deadline>0,done=!running&&state.remaining===0,paused=!running&&state.remaining>0,idle=!running&&!paused&&!done;
+ say('#qtimehead',tr(running?'timing':done?'timeup':paused?'rest':'choose'));
+ say('#qtimeinfo',tr(done?'pat':idle?'chooseB':'only'));
+ const unit=state.minutes+(state.lang==='en'?' ':'')+tr('minutes');
+ say('#qtunit',unit);
+ press('min',state.minutes);
+ show('#qmins',idle);
+ show('#qmini',!idle&&state.screen!==2);
+ say('#qleft',tr(done?'timeup':paused?'rest':'left'));
+ say('#qgo span',tr(done?'toAfter':running?'pause':paused?'resume':'start'));
+ const symbols=all('#qgo svg');
+ symbols.forEach((el,i)=>el.style.display=[idle||paused,running,done][i]?'block':'none');
+ show('[data-act="reset"]',!idle);
+ show('[data-act="finish"]',!done);
+ say('[data-act="finish"] span',tr(idle?'timerHint':'finish'));
+ clockDigits();keepOn(running);
+ if(running&&interval===null)interval=setInterval(()=>{
+  if(!root.isConnected){clearInterval(interval);interval=null;return}
+  if(left()<=0){clock()}else clockDigits();
+ },500);
+ if(!running&&interval!==null){clearInterval(interval);interval=null}
+}
+function screen(){
+ 
+ all('[data-step]').forEach(el=>el.hidden=Number(el.dataset.step)!==state.screen);
+ all('.qnav button').forEach(b=>{
+  if(Number(b.dataset.to)===(state.screen===5?3:state.screen))b.setAttribute('aria-current','step');
+  else b.removeAttribute('aria-current');
+ });
+ if(state.screen===0)fit();
+ if(state.screen===4)shop();
+ feelings();clock();
+}
+function render(){
+ one('.qphone').lang=state.lang;
+ select.value=state.lang;
+ say('#qshort',({ko:'KO',en:'EN','zh-Hans':'简','zh-Hant':'繁'})[state.lang]);
+ all('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+ all('[data-aria]').forEach(el=>el.setAttribute('aria-label',tr(el.dataset.aria)));
+ note.placeholder=tr('lab');screen();
+}
+function go(n){
+ state.screen=n;
+ if(n===0)state.fit=false;
+ screen();
+ window.scrollTo(0,0);
+}
+function complete(){clearTime();go(3)}
+root.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b||b.disabled)return;
+ const d=b.dataset,a=d.act;
+ if(d.to!==undefined)go(+d.to);
+ else if(a==='fit'){state.fit=!state.fit;fit()}
+ else if(d.spot!==undefined||d.point!==undefined){state.pt=Number(d.spot??d.point);fit()}
+ else if(d.pre!==undefined||d.post!==undefined||d.rating!==undefined){
+  const k=['pre','post','rating'].find(k=>d[k]!==undefined);
+  chosen[k]=+d[k]===chosen[k]?-1:+d[k];feelings();return;
+ }
+ else if(a==='skippre'){chosen.pre=-1;go(2)}
+ else if(d.min!==undefined){state.minutes=+d.min;clock()}
+ else if(a==='toggle'){
+  if(state.deadline>0){state.remaining=left();state.deadline=0}
+  else if(state.remaining===0){complete();save();return}
+  else {const ms=left();state.deadline=Date.now()+ms;state.remaining=-1}
+  clock();
+ }
+ else if(a==='reset'){clearTime();clock()}
+ else if(a==='finish')complete();
+ else if(a==='results'){clearTime();go(5);save()}
+ if(['reset','finish','toggle'].includes(a)||d.min!==undefined)save();
+});
+note.addEventListener('input',feelings);
+select.addEventListener('change',()=>{state.lang=select.value;render();try{localStorage.setItem('aaid-lang',state.lang)}catch{}});
+pack.addEventListener('change',()=>{state.pack=Number(pack.value);shop()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&root.isConnected)clock()});
+
+one('#qbg').src=one('#qwater').src;
+all('button').forEach(b=>{b.type='button';});
+const lang=(navigator.language||'ko').toLowerCase();
+state.lang=lang.startsWith('ko')?'ko':lang.startsWith('zh')?(/(tw|hk|mo|hant)/.test(lang)?'zh-Hant':'zh-Hans'):'en';
+try{const l=localStorage.getItem('aaid-lang');if(Object.hasOwn(dict,l))state.lang=l}catch{}
+const explicit=new URLSearchParams(location.search).get('lang');if(Object.hasOwn(dict,explicit))state.lang=explicit;
+syncSaved(true);render();
+window.addEventListener('pageshow',()=>{syncSaved(false);clock()});
+window.addEventListener('storage',e=>{if(e.key===key){syncSaved(false);clock()}});
+})();
+})();
+</script>
+</body></html>
